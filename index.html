@@ -2,10 +2,6 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>🐱 Мой Питомец</title>
 <style>
@@ -37,7 +33,6 @@ h1{color:#3d2c2c;font-size:20px;font-weight:900;margin-bottom:6px}
 .scene{position:absolute;inset:0;display:none}.scene.on{display:block}
 .wall{position:absolute;top:0;left:0;right:0;height:60%}
 .floor{position:absolute;bottom:0;left:0;right:0;height:40%}
-/* СПАЛЬНЯ */
 #s-bed .wall{background:#ffd6a5;background-image:radial-gradient(circle,rgba(255,255,255,.7) 4px,transparent 4px);background-size:36px 36px}
 #s-bed .floor{background:repeating-linear-gradient(90deg,#b8845a 0 32px,#a5754a 32px 64px);border-top:4px solid #8d5a2b}
 #window{position:absolute;top:8%;left:7%;width:76px;height:86px;background:#fff;border-radius:5px}
@@ -57,7 +52,6 @@ h1{color:#3d2c2c;font-size:20px;font-weight:900;margin-bottom:6px}
 #lamp .pole{position:absolute;top:20px;left:50%;width:3px;height:18px;background:#8b5a2b;transform:translateX(-50%)}
 #nightstand{position:absolute;bottom:16%;right:6%;width:36px;height:50px;background:#c8956a;border-radius:4px;border:2px solid #8b5a2b}
 #picture{position:absolute;top:12%;right:22%;width:56px;height:44px;background:#fff;border:3px solid #d5bdaf}
-/* КУХНЯ */
 #s-kit .wall{background:#ff8fab;background-image:linear-gradient(90deg,rgba(255,255,255,.5) 3px,transparent 3px),linear-gradient(0deg,rgba(255,255,255,.5) 3px,transparent 3px);background-size:40px 40px}
 #s-kit .floor{background:repeating-linear-gradient(45deg,#d4a373 0 24px,#c08a5a 24px 48px);border-top:4px solid #9a6b3a}
 #fridge{position:absolute;bottom:16%;right:4%;width:74px;height:154px;background:linear-gradient(180deg,#e0f7fa,#80deea);border-radius:10px;border:3px solid #fff}
@@ -66,14 +60,12 @@ h1{color:#3d2c2c;font-size:20px;font-weight:900;margin-bottom:6px}
 #table::before,#table::after{content:'';position:absolute;bottom:-48px;width:8px;height:48px;background:#9a6b3a}
 #table::before{left:12px}#table::after{right:12px}
 #table .bowl{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:20px}
-/* ВАННАЯ */
 #s-bath .wall{background:#4db6ac;background-image:linear-gradient(90deg,rgba(255,255,255,.6) 2px,transparent 2px),linear-gradient(0deg,rgba(255,255,255,.6) 2px,transparent 2px);background-size:36px 36px}
 #s-bath .floor{background:repeating-linear-gradient(90deg,#66bb6a 0 36px,#57a85a 36px 72px);border-top:4px solid #388e3c}
 #bathtub{position:absolute;bottom:16%;left:4%;width:64%;height:30%;background:linear-gradient(180deg,#fff,#e0f2f1);border-radius:12px 12px 22px 22px;border:3px solid #4db6ac}
 #bathtub::before{content:'';position:absolute;top:14%;left:6%;right:6%;height:46%;background:linear-gradient(180deg,#81d4fa,#4fc3f7);border-radius:8px}
 #sink{position:absolute;bottom:34%;right:4%;width:80px;height:40px;background:linear-gradient(180deg,#fff,#e0f2f1);border-radius:10px;border:3px solid #4db6ac}
 #mirror{position:absolute;top:5%;right:5%;width:58px;height:64px;background:linear-gradient(135deg,#b3e5fc,#4fc3f7);border-radius:50% 50% 10px 10px;border:4px solid #fff}
-/* ТУАЛЕТ */
 #s-toi .wall{background:#64b5f6;background-image:linear-gradient(90deg,rgba(255,255,255,.6) 2px,transparent 2px),linear-gradient(0deg,rgba(255,255,255,.6) 2px,transparent 2px);background-size:36px 36px}
 #s-toi .floor{background:repeating-linear-gradient(45deg,#90a4ae 0 24px,#78909c 24px 48px);border-top:4px solid #607d8b}
 #toilet{position:absolute;bottom:16%;left:8%;width:92px;height:170px}
@@ -81,7 +73,6 @@ h1{color:#3d2c2c;font-size:20px;font-weight:900;margin-bottom:6px}
 #toilet .bowl{position:absolute;top:72px;left:5px;width:56px;height:50px;background:#fff;border-radius:7px 7px 28px 28px;border:3px solid #1976d2}
 #toilet .base{position:absolute;bottom:0;left:20px;width:26px;height:38px;background:#e0f2f1;border-radius:0 0 7px 7px;border:3px solid #1976d2;border-top:none}
 #ssink{position:absolute;bottom:34%;right:4%;width:86px;height:40px;background:#fff;border-radius:10px;border:3px solid #1976d2}
-/* УЛИЦА */
 #s-str .wall{background:linear-gradient(180deg,#4fa8e8 0%,#64b5f6 30%,#90caf9 65%,#e3f2fd 100%);background-image:none;height:56%}
 #s-str .floor{background:linear-gradient(180deg,#66bb6a 0%,#43a047 100%);border-top:none;height:44%}
 #sun{position:absolute;top:5%;right:8%;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle,#fff9c4,#ffeb3b 45%,#fbc02d);box-shadow:0 0 40px #ffeb3b;z-index:2}
@@ -113,25 +104,6 @@ h1{color:#3d2c2c;font-size:20px;font-weight:900;margin-bottom:6px}
 #ball{position:absolute;bottom:10%;left:44%;width:34px;height:34px;background:#fff;border:3px solid #3d2c2c;border-radius:50%}
 #flower1,#flower2{position:absolute;bottom:6%;font-size:20px}
 #flower1{left:4%}#flower2{right:2%}
-
-/* === НОВАЯ КОМНАТА: ИГРОВАЯ === */
-#s-game .wall{background:#4527a0;background-image:linear-gradient(90deg,rgba(255,255,255,.08) 3px,transparent 3px),linear-gradient(0deg,rgba(255,255,255,.08) 3px,transparent 3px);background-size:42px 42px;height:60%}
-#s-game .floor{background:repeating-linear-gradient(45deg,#5e35b1 0 28px,#4527a0 28px 56px);border-top:5px solid #311b92;height:40%}
-/* Телевизор */
-#tv{position:absolute;top:14%;left:50%;transform:translateX(-50%);width:160px;height:110px;background:linear-gradient(180deg,#37474f,#1c2529);border-radius:10px;border:4px solid #000;box-shadow:0 8px 20px rgba(0,0,0,.5),inset 0 0 0 3px #546e7a;cursor:pointer;z-index:10;transition:transform .1s}
-#tv:active{transform:translateX(-50%) scale(.96)}
-#tv::before{content:'';position:absolute;inset:8px;background:linear-gradient(135deg,#1a237e,#0d47a1 50%,#00acc1);border-radius:4px;box-shadow:inset 0 0 20px rgba(0,0,0,.5);animation:tvGlow 3s ease-in-out infinite}
-@keyframes tvGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
-#tv::after{content:'▶';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px;text-shadow:0 0 12px #00e5ff;opacity:.85}
-#tv .tvLegs{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);width:100px;height:16px;background:linear-gradient(90deg,transparent 10%,#263238 10% 90%,transparent 90%)}
-#tv .tvLabel{position:absolute;bottom:-38px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;color:#fff;background:rgba(0,0,0,.5);padding:2px 8px;border-radius:8px;white-space:nowrap}
-/* Ковёр и пуфик */
-#gameRug{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);width:64%;height:14%;background:radial-gradient(ellipse,#e040fb,#7c4dff);border-radius:50%;border:3px dashed #fff}
-#gameConsole{position:absolute;bottom:26%;left:8%;width:64px;height:28px;background:linear-gradient(180deg,#eceff1,#90a4ae);border-radius:8px;border:3px solid #fff;transform:rotate(-6deg)}
-#gameConsole::before{content:'🎮';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px}
-#gameSofa{position:absolute;bottom:24%;right:6%;width:92px;height:56px;background:linear-gradient(180deg,#ff80ab,#f50057);border-radius:12px 12px 6px 6px;border:3px solid #fff}
-#gameSofa::before{content:'';position:absolute;top:-14px;left:8%;right:8%;height:18px;background:#ff4081;border-radius:10px 10px 0 0}
-
 .zone{position:absolute;cursor:pointer;z-index:25}
 #z-bed{left:6%;bottom:12%;width:72%;height:38%}
 #z-table{left:6%;bottom:20%;width:52%;height:28%}
@@ -144,8 +116,6 @@ h1{color:#3d2c2c;font-size:20px;font-weight:900;margin-bottom:6px}
 #z-hoop{right:28%;bottom:36%;width:22%;height:48%}
 #z-sand{left:16%;bottom:10%;width:34%;height:30%}
 #z-ball{left:42%;bottom:8%;width:16%;height:20%}
-#z-tv{left:25%;top:8%;width:50%;height:44%}
-
 #pet{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);width:clamp(100px,26vw,140px);z-index:20;transition:left .45s ease,bottom .45s ease;cursor:pointer;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));transform-origin:center bottom}
 #pet.idle{animation:idle 3s ease-in-out infinite}
 @keyframes idle{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-3px)}}
@@ -163,12 +133,10 @@ h1{color:#3d2c2c;font-size:20px;font-weight:900;margin-bottom:6px}
 @keyframes sw2{0%,100%{transform:translateX(-50%) translateY(0) rotate(-12deg)}50%{transform:translateX(-50%) translateY(-20px) rotate(12deg)}}
 #pet.ball{animation:bl .6s ease-in-out infinite}
 @keyframes bl{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-24px) rotate(180deg)}}
-#pet.play{animation:pl .6s ease-in-out infinite}
-@keyframes pl{0%,100%{transform:translateX(-50%) translateY(0) rotate(0)}50%{transform:translateX(-50%) translateY(-14px) rotate(-8deg)}}
 #pet.glow{filter:drop-shadow(0 0 20px #ffe14d) drop-shadow(0 0 40px #ffd93d)}
 .label{position:absolute;top:4px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.95);color:#3d2c2c;font-weight:800;font-size:12px;padding:4px 14px;border-radius:12px;z-index:30}
 .rooms{position:fixed;bottom:0;left:0;right:0;background:rgba(61,44,44,.95);border-top:2px solid rgba(255,255,255,.3);padding:6px 4px;display:flex;gap:3px;justify-content:center;z-index:40}
-.rooms button{background:rgba(255,255,255,.15);color:#fff;border:2px solid rgba(255,255,255,.2);border-radius:10px;padding:5px 2px;font-size:10px;font-weight:800;cursor:pointer;flex:1;max-width:66px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.rooms button{background:rgba(255,255,255,.15);color:#fff;border:2px solid rgba(255,255,255,.2);border-radius:10px;padding:5px 2px;font-size:10px;font-weight:800;cursor:pointer;flex:1;max-width:72px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .rooms button span:first-child{font-size:18px}
 .rooms button.on{background:#ff8fab;border-color:#fff;transform:scale(1.05)}
 #shopBtn{position:fixed;top:10px;right:10px;background:#ffd93d;color:#6d3b00;border:none;border-radius:50%;width:48px;height:48px;font-size:22px;cursor:pointer;z-index:45;box-shadow:0 4px 0 #b58300}
@@ -204,8 +172,475 @@ h1{color:#3d2c2c;font-size:20px;font-weight:900;margin-bottom:6px}
 #toast.err{background:#ef5350}
 .pop{position:absolute;color:#fff;font-weight:900;font-size:20px;text-shadow:0 2px 0 #b86b00;pointer-events:none;animation:pu .9s ease-out forwards;z-index:50;white-space:nowrap}
 @keyframes pu{0%{transform:translate(-50%,0) scale(.6);opacity:0}25%{transform:translate(-50%,-18px) scale(1.15);opacity:1}100%{transform:translate(-50%,-80px) scale(.9);opacity:0}}
+</style>
+</head>
+<body>
 
-/* === ИГРОВОЕ ОКНО (МИНИ-ИГРЫ) === */
-#miniGame{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:500;display:none;align-items:center;justify-content:center;padding:10px;backdrop-filter:blur(4px)}
-#miniGame.open{display:flex}
-#mgBox{background:linear-gradient(180deg,#
+<div id="start">
+  <h1>🐱 Мой Питомец</h1>
+  <div class="card">
+    <h2>📖 Как играть</h2>
+    <p><b>🏠 Ухаживай за питомцем!</b></p>
+    <p>🛏️ Спальня — кровать = поспать</p>
+    <p>🍳 Кухня — стол = покормить, холодильник = попить</p>
+    <p>🛁 Ванная — ванна = помыть, раковина = почистить зубы</p>
+    <p>🚽 Туалет — унитаз = сходить, раковина = убрать</p>
+    <p>🌳 Улица — качели, мяч, кольцо, песочница</p>
+    <p>🛒 Магазин — еда, мыло, паста, новые питомцы</p>
+    <p>💾 Кнопка 💾 — сохранить. Всё сохраняется само!</p>
+  </div>
+  <div class="saved" id="savedInfo"></div>
+  <button id="startBtn">▶ НАЧАТЬ УХАЖИВАТЬ</button>
+</div>
+
+<div id="game">
+  <button id="shopBtn">🛒</button>
+  <button id="restartBtn">↺</button>
+  <button id="saveBtn">💾</button>
+  <div id="g">
+    <h1>🐱 Мой Питомец</h1>
+    <div class="bars">
+      <div class="bar"><span>🍖</span><div class="tr"><div class="fl2 h" id="bh"></div></div></div>
+      <div class="bar"><span>😊</span><div class="tr"><div class="fl2 y" id="by"></div></div></div>
+      <div class="bar"><span>🛁</span><div class="tr"><div class="fl2 b" id="bb"></div></div></div>
+      <div class="bar"><span>🚽</span><div class="tr"><div class="fl2 p" id="bp"></div></div></div>
+      <div class="bar"><span>🪥</span><div class="tr"><div class="fl2 t" id="bt"></div></div></div>
+    </div>
+    <div id="coins">💰 50</div>
+
+    <div id="room">
+      <div class="label" id="label">🛏️ Спальня</div>
+
+      <div class="scene on" id="s-bed">
+        <div class="wall"></div><div class="floor"></div>
+        <div id="window"></div>
+        <div id="picture"></div>
+        <div id="lamp"><div class="shade"></div><div class="pole"></div></div>
+        <div id="rug"></div>
+        <div id="bed">
+          <div class="headboard"></div><div class="mattress"></div><div class="blanket"></div>
+          <div class="pillow"></div><div class="footboard"></div><div class="leg l"></div><div class="leg r"></div>
+        </div>
+        <div id="nightstand"></div>
+        <div class="zone" id="z-bed"></div>
+      </div>
+
+      <div class="scene" id="s-kit">
+        <div class="wall"></div><div class="floor"></div>
+        <div id="fridge"></div>
+        <div id="stove"><div class="burner l"></div><div class="burner r"></div><div class="pot"></div><div class="steam">💨</div></div>
+        <div id="table"><div class="bowl">🍽️</div></div>
+        <div class="zone" id="z-table"></div>
+        <div class="zone" id="z-fridge"></div>
+      </div>
+
+      <div class="scene" id="s-bath">
+        <div class="wall"></div><div class="floor"></div>
+        <div id="mirror"></div>
+        <div id="bathtub"><div class="bubbles">🫧🫧🫧</div></div>
+        <div id="sink"></div>
+        <div class="zone" id="z-tub"></div>
+        <div class="zone" id="z-sink"></div>
+      </div>
+
+      <div class="scene" id="s-toi">
+        <div class="wall"></div><div class="floor"></div>
+        <div id="toilet"><div class="tank"></div><div class="bowl"></div><div class="base"></div></div>
+        <div id="ssink"></div>
+        <div class="zone" id="z-toilet"></div>
+        <div class="zone" id="z-ssink"></div>
+      </div>
+
+      <div class="scene" id="s-str">
+        <div class="wall"></div><div class="floor"></div>
+        <div id="sun"></div><div id="cloud1"></div><div id="cloud2"></div>
+        <div id="rainbow">
+          <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 100 Q10 10 100 10 Q190 10 190 100" stroke="#ff0000" stroke-width="12" fill="none" opacity=".9"/>
+            <path d="M18 100 Q18 18 100 18 Q182 18 182 100" stroke="#ff7700" stroke-width="12" fill="none" opacity=".9"/>
+            <path d="M26 100 Q26 26 100 26 Q174 26 174 100" stroke="#ffee00" stroke-width="12" fill="none" opacity=".9"/>
+            <path d="M34 100 Q34 34 100 34 Q166 34 166 100" stroke="#00cc00" stroke-width="12" fill="none" opacity=".9"/>
+            <path d="M42 100 Q42 42 100 42 Q158 42 158 100" stroke="#0099ff" stroke-width="12" fill="none" opacity=".9"/>
+            <path d="M50 100 Q50 50 100 50 Q150 50 150 100" stroke="#3300cc" stroke-width="12" fill="none" opacity=".9"/>
+            <path d="M58 100 Q58 58 100 58 Q142 58 142 100" stroke="#9900cc" stroke-width="12" fill="none" opacity=".9"/>
+          </svg>
+        </div>
+        <div id="path"></div>
+        <div id="tree"><div class="trunk"></div><div class="crown"></div></div>
+        <div id="sandbox"><div class="frame"></div><div class="sand"></div></div>
+        <div id="hoop"><div class="pole"></div><div class="board"></div><div class="ring"></div></div>
+        <div id="swing">
+          <div class="fl"></div><div class="fr"></div><div class="top"></div>
+          <div class="r1"></div><div class="r2"></div><div class="seat"></div>
+          <div id="swingCode">🔑 КОД: 67</div>
+        </div>
+        <div id="ball"></div>
+        <div id="flower1">🌼</div><div id="flower2">🌷</div>
+        <div class="zone" id="z-sand"></div>
+        <div class="zone" id="z-hoop"></div>
+        <div class="zone" id="z-swing"></div>
+        <div class="zone" id="z-ball"></div>
+      </div>
+
+      <svg id="pet" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><g id="petG"></g></svg>
+    </div>
+  </div>
+
+  <div class="rooms">
+    <button class="on" data-r="bed"><span>🛏️</span><span>Спальня</span></button>
+    <button data-r="kit"><span>🍳</span><span>Кухня</span></button>
+    <button data-r="bath"><span>🛁</span><span>Ванная</span></button>
+    <button data-r="toi"><span>🚽</span><span>Туалет</span></button>
+    <button data-r="str"><span>🌳</span><span>Улица</span></button>
+  </div>
+
+  <div id="shop">
+    <div class="panel">
+      <div class="ph">
+        <h2>🛒 Магазин</h2>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="bal" id="bal">💰 50</div>
+          <button class="cls" id="closeShop">✕</button>
+        </div>
+      </div>
+      <div class="tabs2">
+        <button class="on" data-t="items">Товары</button>
+        <button data-t="pets">Питомцы</button>
+      </div>
+      <div class="items" id="items"></div>
+      <div id="codeBox">
+        <span>🔑</span>
+        <div class="label2">Секретный код<br>(много монет)</div>
+        <input id="secIn" placeholder="код" maxlength="4" inputmode="numeric">
+        <button id="secBtn">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+</div>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  let st={coins:50,hunger:70,happy:70,clean:70,pee:80,teeth:70,room:'bed',items:{},pet:'cat',pets:{cat:true},tab:'items',busy:false};
+  let petAnimTimer=null,started=false,autoTick=null,saveTimer=null;
+  let saveAvailable=true;
+
+  // === СОХРАНЕНИЕ ===
+  const SAVE_KEY='my_pet_save_v3';
+  function testStorage(){
+    try{localStorage.setItem('__t__','1');localStorage.removeItem('__t__');return true;}catch(e){return false;}
+  }
+  saveAvailable=testStorage();
+
+  function saveGame(){
+    if(!saveAvailable)return false;
+    try{
+      localStorage.setItem(SAVE_KEY,JSON.stringify({
+        coins:st.coins,hunger:st.hunger,happy:st.happy,clean:st.clean,pee:st.pee,teeth:st.teeth,
+        room:st.room,items:st.items,pet:st.pet,pets:st.pets,savedAt:Date.now()
+      }));
+      return true;
+    }catch(e){return false;}
+  }
+  function loadGame(){
+    if(!saveAvailable)return false;
+    try{
+      const raw=localStorage.getItem(SAVE_KEY);
+      if(!raw)return false;
+      const d=JSON.parse(raw);
+      st.coins=d.coins||50;
+      st.hunger=typeof d.hunger==='number'?d.hunger:70;
+      st.happy=typeof d.happy==='number'?d.happy:70;
+      st.clean=typeof d.clean==='number'?d.clean:70;
+      st.pee=typeof d.pee==='number'?d.pee:80;
+      st.teeth=typeof d.teeth==='number'?d.teeth:70;
+      st.room=d.room||'bed';
+      st.items=d.items||{};
+      st.pet=d.pet||'cat';
+      st.pets=d.pets||{cat:true};
+      return true;
+    }catch(e){return false;}
+  }
+  function clearSave(){if(saveAvailable){try{localStorage.removeItem(SAVE_KEY);}catch(e){}}}
+  function autoSave(){if(started)saveGame();}
+  function startAutoSave(){if(saveTimer)clearInterval(saveTimer);saveTimer=setInterval(autoSave,3000);}
+  window.addEventListener('beforeunload',autoSave);
+  window.addEventListener('pagehide',autoSave);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)autoSave();});
+
+  function showSavedInfo(){
+    if(!saveAvailable){$('savedInfo').textContent='⚠️ Сохранение недоступно в предпросмотре';return;}
+    const raw=localStorage.getItem(SAVE_KEY);
+    if(raw){
+      try{
+        const d=JSON.parse(raw);
+        const w=new Date(d.savedAt||Date.now());
+        const hh=String(w.getHours()).padStart(2,'0'),mm=String(w.getMinutes()).padStart(2,'0');
+        $('savedInfo').innerHTML=`💾 <b>Сохранено</b>: ${d.coins||0}💰 • ${hh}:${mm}`;
+      }catch(e){$('savedInfo').textContent='';}
+    }else $('savedInfo').textContent='';
+  }
+
+  const SHOP=[
+    {id:'f1',e:'🐟',n:'Рыбка',d:'+30 сытости',c:10},
+    {id:'f2',e:'🥩',n:'Мясо',d:'+60 сытости',c:25},
+    {id:'f3',e:'🍗',n:'Курочка',d:'+90 сытости',c:45},
+    {id:'t1',e:'🧶',n:'Клубок',d:'+40 радости',c:15},
+    {id:'t2',e:'🎣',n:'Удочка',d:'+80 радости',c:35},
+    {id:'b1',e:'🧼',n:'Мыло',d:'+50 чистоты',c:12},
+    {id:'b2',e:'🧴',n:'Шампунь',d:'+90 чистоты',c:30},
+    {id:'pt',e:'🪥',n:'Паста',d:'+50 зубов',c:15}
+  ];
+  const PETS=[
+    {id:'cat',e:'🐱',n:'Котик',d:'Первый питомец',c:0},
+    {id:'rabbit',e:'🐰',n:'Кролик',d:'Милый кролик',c:100},
+    {id:'dog',e:'🐶',n:'Собачка',d:'Верный пёсик',c:250},
+    {id:'hamster',e:'🐹',n:'Хомяк',d:'Пухлый хомячок',c:400},
+    {id:'panda',e:'🐼',n:'Панда',d:'Милая панда',c:900},
+    {id:'dragon',e:'🐲',n:'Дракончик',d:'Огнедышащий',c:2000},
+    {id:'unicorn',e:'🦄',n:'Единорог',d:'Волшебный',c:3500}
+  ];
+
+  function getEmotion(){
+    if(st.hunger<25)return 'sad';
+    if(st.happy<25)return 'angry';
+    if(st.clean<25)return 'sick';
+    if(st.teeth<25)return 'tooth';
+    if(st.hunger>80&&st.happy>80&&st.clean>80&&st.teeth>80)return 'love';
+    if(st.happy>70)return 'smile';
+    return 'normal';
+  }
+  function eyes(t){
+    const c1=80,c2=120,cy=82,r=8;
+    if(t==='sad')return `<circle cx="${c1}" cy="${cy}" r="${r}" fill="#1a1a2e"/><circle cx="${c2}" cy="${cy}" r="${r}" fill="#1a1a2e"/><path d="M${c1-10} ${cy-12} Q${c1} ${cy-16} ${c1+10} ${cy-12}" stroke="#1a1a2e" stroke-width="3" fill="none"/><path d="M${c2-10} ${cy-12} Q${c2} ${cy-16} ${c2+10} ${cy-12}" stroke="#1a1a2e" stroke-width="3" fill="none"/>`;
+    if(t==='angry')return `<circle cx="${c1}" cy="${cy}" r="${r}" fill="#1a1a2e"/><circle cx="${c2}" cy="${cy}" r="${r}" fill="#1a1a2e"/><line x1="${c1-10}" y1="${cy-10}" x2="${c1+8}" y2="${cy-6}" stroke="#1a1a2e" stroke-width="4"/><line x1="${c2+10}" y1="${cy-10}" x2="${c2-8}" y2="${cy-6}" stroke="#1a1a2e" stroke-width="4"/>`;
+    if(t==='sick')return `<circle cx="${c1}" cy="${cy}" r="${r+3}" fill="#1a1a2e"/><circle cx="${c2}" cy="${cy}" r="${r+3}" fill="#1a1a2e"/><circle cx="${c1+3}" cy="${cy-3}" r="4" fill="#fff"/><circle cx="${c2+3}" cy="${cy-3}" r="4" fill="#fff"/>`;
+    if(t==='tooth')return `<path d="M${c1-10} ${cy} Q${c1} ${cy-8} ${c1+10} ${cy}" stroke="#1a1a2e" stroke-width="4" fill="none"/><path d="M${c2-10} ${cy} Q${c2} ${cy-8} ${c2+10} ${cy}" stroke="#1a1a2e" stroke-width="4" fill="none"/>`;
+    if(t==='love')return `<circle cx="${c1}" cy="${cy}" r="${r}" fill="#1a1a2e"/><circle cx="${c2}" cy="${cy}" r="${r}" fill="#1a1a2e"/><circle cx="${c1+3}" cy="${cy-3}" r="4" fill="#fff"/><circle cx="${c2+3}" cy="${cy-3}" r="4" fill="#fff"/><text x="${c1-4}" y="${cy-12}" font-size="10" fill="#ffe14d">✨</text><text x="${c2-4}" y="${cy-12}" font-size="10" fill="#ffe14d">✨</text>`;
+    if(t==='smile')return `<path d="M${c1-10} ${cy} Q${c1} ${cy-8} ${c1+10} ${cy}" stroke="#1a1a2e" stroke-width="4" fill="none"/><path d="M${c2-10} ${cy} Q${c2} ${cy-8} ${c2+10} ${cy}" stroke="#1a1a2e" stroke-width="4" fill="none"/>`;
+    return `<circle cx="${c1}" cy="${cy}" r="${r}" fill="#1a1a2e"/><circle cx="${c2}" cy="${cy}" r="${r}" fill="#1a1a2e"/><circle cx="${c1+3}" cy="${cy-3}" r="3" fill="#fff"/><circle cx="${c2+3}" cy="${cy-3}" r="3" fill="#fff"/>`;
+  }
+  function mouth(t){
+    const cx=100,cy=104;
+    if(t==='sad')return `<path d="M${cx-15} ${cy+8} Q${cx} ${cy-2} ${cx+15} ${cy+8}" stroke="#6d3b3b" stroke-width="3" fill="none"/>`;
+    if(t==='angry')return `<path d="M${cx-15} ${cy} L${cx+15} ${cy}" stroke="#6d3b3b" stroke-width="3"/>`;
+    if(t==='sick')return `<ellipse cx="${cx}" cy="${cy+4}" rx="8" ry="6" fill="#6d3b3b"/>`;
+    if(t==='tooth')return `<rect x="${cx-16}" y="${cy-6}" width="32" height="15" rx="3" fill="#fff" stroke="#6d3b3b" stroke-width="2"/>`;
+    if(t==='love')return `<path d="M${cx-15} ${cy-3} Q${cx} ${cy+10} ${cx+15} ${cy-3}" stroke="#6d3b3b" stroke-width="3" fill="none"/>`;
+    if(t==='smile')return `<path d="M${cx-12} ${cy-3} Q${cx} ${cy+8} ${cx+12} ${cy-3}" stroke="#6d3b3b" stroke-width="3" fill="none"/>`;
+    return `<path d="M${cx} ${cy-6} Q${cx-8} ${cy+4} ${cx-12} ${cy-1}" stroke="#6d3b3b" stroke-width="2.5" fill="none"/><path d="M${cx} ${cy-6} Q${cx+8} ${cy+4} ${cx+12} ${cy-1}" stroke="#6d3b3b" stroke-width="2.5" fill="none"/>`;
+  }
+
+  const SVGS={
+    cat:`<ellipse cx="100" cy="188" rx="58" ry="8" fill="rgba(0,0,0,.2)"/><ellipse cx="100" cy="140" rx="53" ry="44" fill="#f4a261"/><ellipse cx="100" cy="80" rx="53" ry="46" fill="#f4a261"/><path d="M55 52 L46 14 L82 42 Z" fill="#f4a261"/><path d="M55 46 L50 24 L74 42 Z" fill="#ffb3c1"/><path d="M145 52 L154 14 L118 42 Z" fill="#f4a261"/><path d="M145 46 L150 24 L126 42 Z" fill="#ffb3c1"/><ellipse cx="100" cy="94" rx="33" ry="23" fill="#fff3e0"/><ellipse cx="100" cy="90" rx="5" ry="3.5" fill="#ff8fab"/><ellipse cx="72" cy="170" rx="14" ry="9" fill="#f4a261"/><ellipse cx="128" cy="170" rx="14" ry="9" fill="#f4a261"/><circle cx="68" cy="96" r="7" fill="#ffb3c1" opacity=".6"/><circle cx="132" cy="96" r="7" fill="#ffb3c1" opacity=".6"/>`,
+    rabbit:`<ellipse cx="100" cy="188" rx="58" ry="8" fill="rgba(0,0,0,.2)"/><ellipse cx="68" cy="40" rx="13" ry="38" fill="#fff" stroke="#e0e0e0" stroke-width="2"/><ellipse cx="132" cy="40" rx="13" ry="38" fill="#fff" stroke="#e0e0e0" stroke-width="2"/><ellipse cx="100" cy="145" rx="53" ry="46" fill="#fff" stroke="#e0e0e0" stroke-width="2"/><ellipse cx="100" cy="94" rx="49" ry="44" fill="#fff" stroke="#e0e0e0" stroke-width="2"/><ellipse cx="100" cy="102" rx="5" ry="4" fill="#ff8fab"/><ellipse cx="68" cy="174" rx="16" ry="10" fill="#fff" stroke="#e0e0e0" stroke-width="2"/><ellipse cx="132" cy="174" rx="16" ry="10" fill="#fff" stroke="#e0e0e0" stroke-width="2"/>`,
+    dog:`<ellipse cx="100" cy="188" rx="58" ry="8" fill="rgba(0,0,0,.2)"/><ellipse cx="100" cy="140" rx="53" ry="44" fill="#c68642"/><ellipse cx="100" cy="80" rx="53" ry="46" fill="#c68642"/><path d="M50 55 Q35 20 60 30 Q75 40 65 65 Z" fill="#8b5a2b"/><path d="M150 55 Q165 20 140 30 Q125 40 135 65 Z" fill="#8b5a2b"/><ellipse cx="100" cy="94" rx="33" ry="23" fill="#f5deb3"/><ellipse cx="84" cy="76" rx="13" ry="13" fill="#8b5a2b"/><ellipse cx="100" cy="89" rx="8" ry="6" fill="#3d2c2c"/><ellipse cx="72" cy="170" rx="15" ry="10" fill="#c68642"/><ellipse cx="128" cy="170" rx="15" ry="10" fill="#c68642"/>`,
+    hamster:`<ellipse cx="100" cy="188" rx="64" ry="8" fill="rgba(0,0,0,.2)"/><ellipse cx="100" cy="145" rx="62" ry="50" fill="#f4a261"/><ellipse cx="100" cy="90" rx="54" ry="48" fill="#f4a261"/><ellipse cx="58" cy="52" rx="15" ry="15" fill="#f4a261" stroke="#d67c2a"/><ellipse cx="142" cy="52" rx="15" ry="15" fill="#f4a261" stroke="#d67c2a"/><circle cx="68" cy="98" r="17" fill="#f9c784"/><circle cx="132" cy="98" r="17" fill="#f9c784"/><ellipse cx="100" cy="104" rx="30" ry="22" fill="#fff3e0"/><ellipse cx="100" cy="99" rx="5" ry="4" fill="#ff8fab"/><ellipse cx="70" cy="170" rx="14" ry="9" fill="#f4a261"/><ellipse cx="130" cy="170" rx="14" ry="9" fill="#f4a261"/>`,
+    panda:`<ellipse cx="100" cy="188" rx="58" ry="8" fill="rgba(0,0,0,.2)"/><ellipse cx="100" cy="145" rx="53" ry="46" fill="#fff"/><ellipse cx="100" cy="90" rx="51" ry="47" fill="#fff"/><ellipse cx="58" cy="56" rx="17" ry="17" fill="#1a1a2e"/><ellipse cx="142" cy="56" rx="17" ry="17" fill="#1a1a2e"/><ellipse cx="78" cy="86" rx="16" ry="20" fill="#1a1a2e"/><ellipse cx="122" cy="86" rx="16" ry="20" fill="#1a1a2e"/><circle cx="80" cy="86" r="6" fill="#fff"/><circle cx="120" cy="86" r="6" fill="#fff"/><ellipse cx="66" cy="172" rx="17" ry="12" fill="#1a1a2e"/><ellipse cx="134" cy="172" rx="17" ry="12" fill="#1a1a2e"/>`,
+    dragon:`<ellipse cx="100" cy="188" rx="56" ry="8" fill="rgba(0,0,0,.2)"/><path d="M55 100 Q15 70 5 100 Q20 105 30 115 Q10 120 20 135 Q40 130 55 125 Z" fill="#1b7a3e" stroke="#0d4a22" stroke-width="2"/><path d="M145 100 Q185 70 195 100 Q180 105 170 115 Q190 120 180 135 Q160 130 145 125 Z" fill="#1b7a3e" stroke="#0d4a22" stroke-width="2"/><ellipse cx="100" cy="145" rx="52" ry="46" fill="#27ae60"/><ellipse cx="100" cy="84" rx="50" ry="44" fill="#27ae60"/><path d="M62 52 L55 18 L72 40 Z" fill="#f4d03f" stroke="#b8860b" stroke-width="2"/><path d="M138 52 L145 18 L128 40 Z" fill="#f4d03f" stroke="#b8860b" stroke-width="2"/><ellipse cx="100" cy="100" rx="30" ry="22" fill="#a8e6cf"/><ellipse cx="80" cy="82" rx="9" ry="10" fill="#f4d03f"/><ellipse cx="120" cy="82" rx="9" ry="10" fill="#f4d03f"/>`,
+    unicorn:`<ellipse cx="100" cy="188" rx="58" ry="8" fill="rgba(0,0,0,.2)"/><path d="M155 140 Q205 120 190 155 Q180 180 165 175 Z" fill="#ffb3c1"/><ellipse cx="100" cy="145" rx="52" ry="45" fill="#fff"/><ellipse cx="100" cy="86" rx="50" ry="44" fill="#fff"/><path d="M90 46 L100 4 L110 46 Z" fill="#ffd700" stroke="#d4a017" stroke-width="2"/><ellipse cx="100" cy="100" rx="30" ry="22" fill="#fff"/><ellipse cx="100" cy="104" rx="22" ry="15" fill="#f8bbd0"/>`
+  };
+
+  function renderPet(){
+    const e=getEmotion();
+    $('petG').innerHTML=(SVGS[st.pet]||SVGS.cat)+eyes(e)+mouth(e);
+    updateGlow();
+  }
+  function updateGlow(){
+    const p=$('pet');
+    const good=st.hunger>75&&st.happy>75&&st.clean>75&&st.pee>75&&st.teeth>75;
+    p.classList.toggle('glow',good);
+  }
+  function setAnim(cls){
+    const pet=$('pet');
+    ['bounce','sleep','eat','wash','teeth','swing','ball','idle'].forEach(c=>pet.classList.remove(c));
+    if(cls)pet.classList.add(cls);
+  }
+  function idlePet(){
+    const pet=$('pet');
+    ['bounce','sleep','eat','wash','teeth','swing','ball'].forEach(c=>pet.classList.remove(c));
+    pet.classList.add('idle');
+  }
+  function safeBounceOnce(){
+    const pet=$('pet');
+    if(petAnimTimer)return;
+    setAnim('bounce');
+    petAnimTimer=setTimeout(()=>{pet.classList.remove('bounce');idlePet();petAnimTimer=null},550);
+  }
+  function ui(){
+    $('coins').textContent='💰 '+st.coins;
+    $('bal').textContent='💰 '+st.coins;
+    $('bh').style.width=st.hunger+'%';
+    $('by').style.width=st.happy+'%';
+    $('bb').style.width=st.clean+'%';
+    $('bp').style.width=st.pee+'%';
+    $('bt').style.width=st.teeth+'%';
+    updateGlow();renderPet();
+  }
+  function resetPet(){
+    const pet=$('pet');
+    pet.style.left='50%';pet.style.bottom='6%';pet.style.transform='translateX(-50%)';
+    idlePet();
+  }
+  function switchRoom(r){
+    st.room=r;
+    document.querySelectorAll('.scene').forEach(s=>s.classList.remove('on'));
+    $('s-'+r).classList.add('on');
+    $('label').textContent={bed:'🛏️ Спальня',kit:'🍳 Кухня',bath:'🛁 Ванная',toi:'🚽 Туалет',str:'🌳 Улица'}[r];
+    document.querySelectorAll('.rooms button').forEach(b=>b.classList.toggle('on',b.dataset.r===r));
+    resetPet();
+  }
+  function toast(m,e){const t=$('toast');t.textContent=m;t.className=e?'on err':'on';clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1600);}
+  function pop(x,y,txt,col){
+    const p=document.createElement('div');p.className='pop';p.textContent=txt;
+    if(col)p.style.color=col;
+    const r=$('room').getBoundingClientRect();
+    p.style.left=(x-r.left)+'px';p.style.top=(y-r.top)+'px';
+    $('room').appendChild(p);setTimeout(()=>p.remove(),900);
+  }
+
+  function act(id){
+    if(st.busy||!started)return;
+    const r=$('room').getBoundingClientRect();
+    const cx=r.left+r.width/2,cy=r.top+r.height/2;
+    let gain=0,msg='',px=50,py=6,anim='',eff='';
+
+    if(id==='sleep'){px=30;py=20;st.happy=Math.min(100,st.happy+30);st.clean=Math.max(0,st.clean-10);st.hunger=Math.max(0,st.hunger-10);gain=5;msg='😴 Поспал!';anim='sleep';eff='💤'}
+    else if(id==='eat'){
+      const f=Object.keys(st.items).filter(k=>k.startsWith('f')&&st.items[k]>0);
+      if(!f.length){toast('Нет еды! Купи в магазине 🛒',1);return}
+      f.sort((a,b)=>SHOP.find(i=>i.id===b).c-SHOP.find(i=>i.id===a).c);
+      const k=f[0];st.items[k]--;
+      st.hunger=Math.min(100,st.hunger+(k==='f3'?90:k==='f2'?60:30));
+      px=35;py=20;gain=8;msg='🍽️ Поел!';anim='eat';eff='😋'
+    }
+    else if(id==='drink'){st.hunger=Math.min(100,st.hunger+20);st.happy=Math.min(100,st.happy+10);px=80;py=20;gain=4;msg='💧 Попил!';anim='eat';eff='💧'}
+    else if(id==='wash'){
+      const s=Object.keys(st.items).filter(k=>k.startsWith('b')&&st.items[k]>0);
+      if(!s.length){toast('Нет мыла! Купи в магазине 🛒',1);return}
+      s.sort((a,b)=>SHOP.find(i=>i.id===b).c-SHOP.find(i=>i.id===a).c);
+      const k=s[0];st.items[k]--;
+      st.clean=Math.min(100,st.clean+(k==='b2'?90:50));st.happy=Math.max(0,st.happy-10);
+      px=30;py=18;gain=6;msg='🛁 Помылся!';anim='wash';eff='🫧'
+    }
+    else if(id==='teeth'){
+      if(!st.items.pt){toast('Нет пасты! Купи в магазине 🛒',1);return}
+      st.items.pt--;st.teeth=Math.min(100,st.teeth+50);st.happy=Math.min(100,st.happy+5);
+      px=75;py=26;gain=6;msg='🪥 Почистил зубы!';anim='teeth';eff='✨'
+    }
+    else if(id==='toilet'){st.pee=Math.min(100,st.pee+50);st.happy=Math.min(100,st.happy+10);px=25;py=18;gain=4;msg='🚽 Сходил!';anim='bounce';eff='😌'}
+    else if(id==='ssink'){st.clean=Math.min(100,st.clean+30);px=75;py=26;gain=5;msg='🧼 Убрано!';anim='wash';eff='✨'}
+    else if(id==='swing'){st.happy=Math.min(100,st.happy+40);px=75;py=26;gain=8;msg='🎠 Качели!';anim='swing';eff='😄'}
+    else if(id==='ball'){st.happy=Math.min(100,st.happy+25);st.clean=Math.max(0,st.clean-15);px=30;py=16;gain=6;msg='⚽ Мяч!';anim='ball';eff='⚽'}
+    else if(id==='hoop'){st.happy=Math.min(100,st.happy+35);st.clean=Math.max(0,st.clean-10);px=55;py=22;gain=10;msg='🏀 Кольцо!';anim='ball';eff='🏀'}
+    else if(id==='sand'){st.happy=Math.min(100,st.happy+30);st.clean=Math.max(0,st.clean-20);px=30;py=12;gain=7;msg='🏖️ Песочница!';anim='bounce';eff='🏖️'}
+
+    st.busy=true;
+    const pet=$('pet');
+    pet.style.left=px+'%';pet.style.bottom=py+'%';pet.style.transform='translateX(-50%)';
+    setAnim(anim);
+
+    const pr=$('room').getBoundingClientRect();
+    const ppx=pr.width*px/100,ppy=pr.height*(100-py)/100-40;
+    if(eff)setTimeout(()=>{
+      const e=document.createElement('div');e.className='pop';e.textContent=eff;e.style.color='#fff';e.style.fontSize='28px';
+      e.style.left=ppx+'px';e.style.top=ppy+'px';$('room').appendChild(e);setTimeout(()=>e.remove(),900);
+    },400);
+
+    setTimeout(()=>{st.coins+=gain;pop(cx,cy-20,'+'+gain+' 💰','#ffd93d');if(msg)toast(msg);ui();saveGame();},600);
+    setTimeout(()=>{resetPet();st.busy=false;},2500);
+  }
+
+  function renderShop(){
+    const it=$('items');it.innerHTML='';
+    if(st.tab==='items'){
+      SHOP.forEach(i=>{
+        const c=st.items[i.id]||0,buy=st.coins>=i.c;
+        const el=document.createElement('div');el.className='item '+(buy?'buy':'no');
+        el.innerHTML=`<span class="e">${i.e}</span><div class="i"><div class="n">${i.n}${c?' ×'+c:''}</div><div class="d">${i.d}</div></div><div><div class="c">💰 ${i.c}</div><div class="l">${buy?'КУПИТЬ':'не хватает'}</div></div>`;
+        el.onclick=()=>{if(st.coins<i.c){toast('Не хватает 😢',1);return}st.coins-=i.c;st.items[i.id]=(st.items[i.id]||0)+1;toast('Куплено '+i.e+' '+i.n);ui();renderShop();saveGame();};
+        it.appendChild(el);
+      });
+    }else{
+      PETS.forEach(p=>{
+        const cur=st.pet===p.id,un=st.pets[p.id],buy=st.coins>=p.c&&!un;
+        const el=document.createElement('div');el.className='item '+(cur?'max':un?'buy':buy?'buy':'no');
+        el.innerHTML=`<span class="e">${p.e}</span><div class="i"><div class="n">${p.n}</div><div class="d">${p.d}</div></div><div><div class="c">${un?(cur?'✅':'👆 Выбрать'):'💰 '+p.c}</div><div class="l">${un?(cur?'сейчас':'нажми'):buy?'КУПИТЬ':'не хватает'}</div></div>`;
+        el.onclick=()=>{
+          if(st.pets[p.id]){st.pet=p.id;renderPet();toast('Выбран '+p.e+' '+p.n);renderShop();saveGame();return}
+          if(st.coins<p.c){toast('Не хватает 😢',1);return}
+          st.coins-=p.c;st.pets[p.id]=true;st.pet=p.id;renderPet();toast('Куплен '+p.e+' '+p.n);ui();renderShop();saveGame();
+        };
+        it.appendChild(el);
+      });
+    }
+  }
+
+  $('startBtn').onclick=()=>{
+    $('start').style.display='none';
+    $('game').classList.add('on');
+    started=true;
+    switchRoom(st.room||'bed');
+    ui();
+    autoTick=setInterval(()=>{if(!started)return;st.hunger=Math.max(0,st.hunger-.5);st.happy=Math.max(0,st.happy-.3);st.clean=Math.max(0,st.clean-.4);st.pee=Math.max(0,st.pee-.6);st.teeth=Math.max(0,st.teeth-.2);ui();},5000);
+    startAutoSave();
+    idlePet();
+    saveGame();
+  };
+
+  $('restartBtn').onclick=()=>{
+    if(!confirm('Начать сначала? Сохранение сбросится!'))return;
+    clearSave();
+    st.coins=50;st.hunger=st.happy=st.clean=st.pee=st.teeth=70;st.items={};st.pet='cat';st.pets={cat:true};st.room='bed';
+    renderPet();ui();switchRoom('bed');toast('Начали заново!');saveGame();
+  };
+
+  $('saveBtn').onclick=()=>{
+    if(saveGame())toast('💾 Сохранено!');
+    else toast('Не удалось 😢',1);
+  };
+
+  $('shopBtn').onclick=()=>{renderShop();$('shop').classList.add('open')};
+  $('closeShop').onclick=()=>{$('shop').classList.remove('open')};
+  $('shop').onclick=e=>{if(e.target===$('shop'))$('shop').classList.remove('open')};
+  document.querySelectorAll('.tabs2 button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('.tabs2 button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');st.tab=b.dataset.t;renderShop();
+  });
+  document.querySelectorAll('.rooms button').forEach(b=>b.onclick=()=>switchRoom(b.dataset.r));
+
+  function bindZone(id,actId){const el=$(id);if(el)el.addEventListener('pointerdown',e=>{e.preventDefault();act(actId)},{passive:false});}
+  bindZone('z-bed','sleep');bindZone('z-table','eat');bindZone('z-fridge','drink');
+  bindZone('z-tub','wash');bindZone('z-sink','teeth');bindZone('z-toilet','toilet');
+  bindZone('z-ssink','ssink');bindZone('z-swing','swing');bindZone('z-ball','ball');
+  bindZone('z-hoop','hoop');bindZone('z-sand','sand');
+
+  $('pet').addEventListener('pointerdown',e=>{
+    if(st.busy||!started)return;
+    st.happy=Math.min(100,st.happy+2);
+    const x=e.clientX||(e.touches&&e.touches[0].clientX);
+    const y=e.clientY||(e.touches&&e.touches[0].clientY);
+    pop(x,y,'+2 😊','#ffd93d');
+    safeBounceOnce();ui();
+  });
+
+  $('secBtn').onclick=()=>{
+    const v=$('secIn').value.trim();
+    if(v==='67'){st.coins=999999999;st.hunger=st.happy=st.clean=st.pee=st.teeth=100;PETS.forEach(p=>st.pets[p.id]=true);SHOP.forEach(i=>st.items[i.id]=99);ui();toast('🤫 Секретный код!');$('secIn').value='';saveGame();}
+    else if(v){toast('Неверный код',1);$('secIn').value='';}
+  };
+  $('secIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('secBtn').click()});
+  document.addEventListener('gesturestart',e=>e.preventDefault());
+
+  // === ЗАГРУЗКА ===
+  loadGame();
+  showSavedInfo();
+  renderPet();
+  switchRoom(st.room||'bed');
+  ui();
+})();
+</script>
+</body>
+</html>

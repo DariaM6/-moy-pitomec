@@ -1,695 +1,184 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>🐱 Мой Питомец</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;overflow-x:hidden;user-select:none;touch-action:manipulation;background:#a8d8ea radial-gradient(circle,rgba(255,255,255,.4) 20%,transparent 20%);background-size:80px 80px}
-#start{position:fixed;inset:0;background:linear-gradient(135deg,#2b1055,#0d0221);z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;overflow-y:auto}
-#start h1{color:#ffe14d;font-size:clamp(22px,5vw,34px);font-weight:900;margin-bottom:10px}
-.card{background:rgba(255,255,255,.96);border-radius:20px;padding:16px;max-width:400px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.5);margin-bottom:14px;text-align:left}
-.card h2{color:#3d2c2c;font-size:16px;margin-bottom:8px;text-align:center}
-.card p{color:#444;font-size:12px;line-height:1.5;margin-bottom:5px}
-#startBtn{background:linear-gradient(180deg,#4ade80,#16a34a);color:#fff;border:none;border-radius:18px;padding:14px 44px;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 6px 0 #15803d}
-#startBtn:active{transform:translateY(4px);box-shadow:0 2px 0 #15803d}
-.saved{color:#9fd4ff;font-size:12px;margin-bottom:8px;min-height:16px}
-.saved b{color:#ffe14d}
-#game{display:none;position:relative;z-index:1;min-height:100vh}
-#game.on{display:block}
-#g{display:flex;flex-direction:column;align-items:center;padding:8px 8px 90px}
-h1{color:#3d2c2c;font-size:20px;font-weight:900;margin-bottom:6px}
-.bars{width:100%;max-width:380px;display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:5px}
-.bar{background:rgba(255,255,255,.9);border:2px solid #fff;border-radius:9px;padding:3px 6px;display:flex;align-items:center;gap:4px}
-.bar span{font-size:13px}
-.tr{flex:1;height:8px;border-radius:4px;background:rgba(0,0,0,.1);overflow:hidden}
-.fl2{height:100%;border-radius:4px;transition:width .4s;width:70%}
-.h{background:linear-gradient(90deg,#ff9a56,#ff6b35)}.y{background:linear-gradient(90deg,#ffd93d,#ffb700)}
-.b{background:linear-gradient(90deg,#6bcfff,#2196f3)}.p{background:linear-gradient(90deg,#b388ff,#7c4dff)}
-.t{background:linear-gradient(90deg,#f8bbd0,#ec407a)}
-#coins{font-size:17px;font-weight:900;color:#e6a800;margin-bottom:5px}
-#room{width:100%;max-width:380px;height:340px;border-radius:20px;position:relative;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.3);border:4px solid #fff;margin-bottom:8px;background:#fff}
-.scene{position:absolute;inset:0;display:none}.scene.on{display:block}
-.wall{position:absolute;top:0;left:0;right:0;height:60%}
-.floor{position:absolute;bottom:0;left:0;right:0;height:40%}
-/* СПАЛЬНЯ */
-#s-bed .wall{background:#ffd6a5;background-image:radial-gradient(circle,rgba(255,255,255,.7) 4px,transparent 4px);background-size:36px 36px}
-#s-bed .floor{background:repeating-linear-gradient(90deg,#b8845a 0 32px,#a5754a 32px 64px);border-top:4px solid #8d5a2b}
-#window{position:absolute;top:8%;left:7%;width:76px;height:86px;background:#fff;border-radius:5px}
-#window::before{content:'';position:absolute;inset:5px;background:linear-gradient(180deg,#87ceeb,#4682b4);border-radius:3px}
-#window::after{content:'';position:absolute;top:5px;bottom:5px;left:50%;width:3px;background:#fff;transform:translateX(-50%)}
-#bed{position:absolute;bottom:14%;left:6%;width:72%;height:32%}
-#bed .headboard{position:absolute;left:0;top:0;width:16px;height:100%;background:#8d5a2b;border-radius:5px}
-#bed .footboard{position:absolute;right:0;top:15%;width:20px;height:85%;background:#8d5a2b;border-radius:5px}
-#bed .mattress{position:absolute;left:16px;right:20px;top:22%;bottom:10%;background:#fff8f0;border-radius:7px;border:2px solid #e0d5c5}
-#bed .blanket{position:absolute;left:38%;right:20px;top:22%;bottom:10%;background:linear-gradient(180deg,#ff6b9d,#ff4081);border-radius:0 7px 7px 0}
-#bed .pillow{position:absolute;left:22px;top:8%;width:50px;height:24px;background:#fff;border-radius:13px;border:2px solid #ffe0e8}
-#bed .leg{position:absolute;bottom:-12px;width:9px;height:12px;background:#5d4037}
-#bed .leg.l{left:12px}#bed .leg.r{right:12px}
-#rug{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);width:56%;height:10%;background:#ff8fab;border-radius:50%;border:3px dashed #fff}
-#lamp{position:absolute;top:10%;right:9%;width:28px;height:38px}
-#lamp .shade{position:absolute;top:0;left:0;width:28px;height:20px;background:#ffd93d;border-radius:14px 14px 3px 3px}
-#lamp .pole{position:absolute;top:20px;left:50%;width:3px;height:18px;background:#8b5a2b;transform:translateX(-50%)}
-#nightstand{position:absolute;bottom:16%;right:6%;width:36px;height:50px;background:#c8956a;border-radius:4px;border:2px solid #8b5a2b}
-#picture{position:absolute;top:12%;right:22%;width:56px;height:44px;background:#fff;border:3px solid #d5bdaf}
-/* КУХНЯ */
-#s-kit .wall{background:#ff8fab;background-image:linear-gradient(90deg,rgba(255,255,255,.5) 3px,transparent 3px),linear-gradient(0deg,rgba(255,255,255,.5) 3px,transparent 3px);background-size:40px 40px}
-#s-kit .floor{background:repeating-linear-gradient(45deg,#d4a373 0 24px,#c08a5a 24px 48px);border-top:4px solid #9a6b3a}
-#fridge{position:absolute;bottom:16%;right:4%;width:74px;height:154px;background:linear-gradient(180deg,#e0f7fa,#80deea);border-radius:10px;border:3px solid #fff}
-#stove{position:absolute;bottom:18%;left:54%;width:88px;height:80px;background:linear-gradient(180deg,#eceff1,#b0bec5);border-radius:7px;border:3px solid #fff}
-#table{position:absolute;bottom:24%;left:6%;width:106px;height:14px;background:linear-gradient(180deg,#f4a460,#c88a4a);border-radius:5px;border:3px solid #fff}
-#table::before,#table::after{content:'';position:absolute;bottom:-48px;width:8px;height:48px;background:#9a6b3a}
-#table::before{left:12px}#table::after{right:12px}
-#table .bowl{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:20px}
-/* ВАННАЯ */
-#s-bath .wall{background:#4db6ac;background-image:linear-gradient(90deg,rgba(255,255,255,.6) 2px,transparent 2px),linear-gradient(0deg,rgba(255,255,255,.6) 2px,transparent 2px);background-size:36px 36px}
-#s-bath .floor{background:repeating-linear-gradient(90deg,#66bb6a 0 36px,#57a85a 36px 72px);border-top:4px solid #388e3c}
-#bathtub{position:absolute;bottom:16%;left:4%;width:64%;height:30%;background:linear-gradient(180deg,#fff,#e0f2f1);border-radius:12px 12px 22px 22px;border:3px solid #4db6ac}
-#bathtub::before{content:'';position:absolute;top:14%;left:6%;right:6%;height:46%;background:linear-gradient(180deg,#81d4fa,#4fc3f7);border-radius:8px}
-#sink{position:absolute;bottom:34%;right:4%;width:80px;height:40px;background:linear-gradient(180deg,#fff,#e0f2f1);border-radius:10px;border:3px solid #4db6ac}
-#mirror{position:absolute;top:5%;right:5%;width:58px;height:64px;background:linear-gradient(135deg,#b3e5fc,#4fc3f7);border-radius:50% 50% 10px 10px;border:4px solid #fff}
-/* ТУАЛЕТ */
-#s-toi .wall{background:#64b5f6;background-image:linear-gradient(90deg,rgba(255,255,255,.6) 2px,transparent 2px),linear-gradient(0deg,rgba(255,255,255,.6) 2px,transparent 2px);background-size:36px 36px}
-#s-toi .floor{background:repeating-linear-gradient(45deg,#90a4ae 0 24px,#78909c 24px 48px);border-top:4px solid #607d8b}
-#toilet{position:absolute;bottom:16%;left:8%;width:92px;height:170px}
-#toilet .tank{position:absolute;top:0;left:0;width:66px;height:66px;background:linear-gradient(180deg,#e0f2f1,#b2dfdb);border-radius:8px;border:3px solid #1976d2}
-#toilet .bowl{position:absolute;top:72px;left:5px;width:56px;height:50px;background:#fff;border-radius:7px 7px 28px 28px;border:3px solid #1976d2}
-#toilet .base{position:absolute;bottom:0;left:20px;width:26px;height:38px;background:#e0f2f1;border-radius:0 0 7px 7px;border:3px solid #1976d2;border-top:none}
-#ssink{position:absolute;bottom:34%;right:4%;width:86px;height:40px;background:#fff;border-radius:10px;border:3px solid #1976d2}
-/* УЛИЦА */
-#s-str .wall{background:linear-gradient(180deg,#4fa8e8 0%,#64b5f6 30%,#90caf9 65%,#e3f2fd 100%);background-image:none;height:56%}
-#s-str .floor{background:linear-gradient(180deg,#66bb6a 0%,#43a047 100%);border-top:none;height:44%}
-#sun{position:absolute;top:5%;right:8%;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle,#fff9c4,#ffeb3b 45%,#fbc02d);box-shadow:0 0 40px #ffeb3b;z-index:2}
-#cloud1,#cloud2{position:absolute;background:#fff;border-radius:11px;opacity:.95;z-index:3}
-#cloud1{top:7%;left:5%;width:58px;height:22px}
-#cloud2{top:18%;left:56%;width:50px;height:18px}
-#rainbow{position:absolute;top:8%;left:50%;transform:translateX(-50%);width:200px;height:100px;z-index:2;opacity:.85}
-#tree{position:absolute;bottom:44%;left:3%;width:86px;height:124px}
-#tree .trunk{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:18px;height:58px;background:#8d6e63;border-radius:5px}
-#tree .crown{position:absolute;top:0;left:0;width:86px;height:86px;background:radial-gradient(circle at 35% 30%,#81c784,#388e3c 70%);border-radius:50%}
-#path{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:30%;height:44%;background:#d4a373;clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}
-#sandbox{position:absolute;bottom:12%;left:18%;width:104px;height:56px}
-#sandbox .frame{position:absolute;bottom:0;left:0;right:0;height:55%;background:#ffb74d;border-radius:7px;border:3px solid #fff}
-#sandbox .sand{position:absolute;bottom:34%;left:6%;right:6%;height:48%;background:#ffe082;border-radius:50% 50% 40% 40%}
-#hoop{position:absolute;bottom:40%;right:30%;width:60px;height:118px}
-#hoop .pole{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:8px;height:70%;background:#78909c}
-#hoop .board{position:absolute;top:0;left:50%;transform:translateX(-50%);width:50px;height:38px;background:#fff;border:3px solid #ff5252;border-radius:5px}
-#hoop .ring{position:absolute;top:38%;left:50%;transform:translateX(-50%);width:36px;height:10px;background:#ff6b35;border-radius:50%;border:3px solid #fff}
-#swing{position:absolute;bottom:40%;right:5%;width:80px;height:124px}
-#swing .fl,#swing .fr{position:absolute;bottom:0;width:8px;height:100%;background:#8d6e63;border-radius:4px}
-#swing .fl{left:0;transform:rotate(-8deg);transform-origin:bottom}
-#swing .fr{right:0;transform:rotate(8deg);transform-origin:bottom}
-#swing .top{position:absolute;top:0;left:0;right:0;height:10px;background:#5d4037;border-radius:5px}
-#swing .seat{position:absolute;bottom:25%;left:50%;transform:translateX(-50%);width:44px;height:12px;background:#ff8fab;border-radius:6px;border:2px solid #fff;animation:sw 2s ease-in-out infinite}
-#swing .r1,#swing .r2{position:absolute;bottom:28%;width:3px;height:60%;background:#795548}
-#swing .r1{left:22%}#swing .r2{right:22%}
-@keyframes sw{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-4px)}}
-#swingCode{position:absolute;top:33%;left:50%;transform:translateX(-50%);background:#ffe14d;color:#6d3b00;font-weight:900;font-size:10px;padding:3px 7px;border-radius:8px;border:2px solid #fff;white-space:nowrap;z-index:5}
-#ball{position:absolute;bottom:10%;left:44%;width:34px;height:34px;background:#fff;border:3px solid #3d2c2c;border-radius:50%}
-#flower1,#flower2{position:absolute;bottom:6%;font-size:20px}
-#flower1{left:4%}#flower2{right:2%}
-/* ИГРОВАЯ */
-#s-game .wall{background:#4527a0;background-image:linear-gradient(90deg,rgba(255,255,255,.08) 3px,transparent 3px),linear-gradient(0deg,rgba(255,255,255,.08) 3px,transparent 3px);background-size:42px 42px;height:60%}
-#s-game .floor{background:repeating-linear-gradient(45deg,#5e35b1 0 28px,#4527a0 28px 56px);border-top:5px solid #311b92;height:40%}
-#tv{position:absolute;top:14%;left:50%;transform:translateX(-50%);width:160px;height:110px;background:linear-gradient(180deg,#37474f,#1c2529);border-radius:10px;border:4px solid #000;box-shadow:0 8px 20px rgba(0,0,0,.5),inset 0 0 0 3px #546e7a;cursor:pointer;z-index:10;transition:transform .1s}
-#tv:active{transform:translateX(-50%) scale(.96)}
-#tv::before{content:'';position:absolute;inset:8px;background:linear-gradient(135deg,#1a237e,#0d47a1 50%,#00acc1);border-radius:4px;box-shadow:inset 0 0 20px rgba(0,0,0,.5);animation:tvGlow 3s ease-in-out infinite}
-@keyframes tvGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
-#tv::after{content:'▶';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px;text-shadow:0 0 12px #00e5ff;opacity:.85}
-#tv .tvLegs{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);width:100px;height:16px;background:linear-gradient(90deg,transparent 10%,#263238 10% 90%,transparent 90%)}
-#tv .tvLabel{position:absolute;bottom:-38px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;color:#fff;background:rgba(0,0,0,.5);padding:2px 8px;border-radius:8px;white-space:nowrap}
-#gameRug{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);width:64%;height:14%;background:radial-gradient(ellipse,#e040fb,#7c4dff);border-radius:50%;border:3px dashed #fff}
-#gameConsole{position:absolute;bottom:26%;left:8%;width:64px;height:28px;background:linear-gradient(180deg,#eceff1,#90a4ae);border-radius:8px;border:3px solid #fff;transform:rotate(-6deg)}
-#gameConsole::before{content:'🎮';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:20px}
-#gameSofa{position:absolute;bottom:24%;right:6%;width:92px;height:56px;background:linear-gradient(180deg,#ff80ab,#f50057);border-radius:12px 12px 6px 6px;border:3px solid #fff}
-#gameSofa::before{content:'';position:absolute;top:-14px;left:8%;right:8%;height:18px;background:#ff4081;border-radius:10px 10px 0 0}
-.zone{position:absolute;cursor:pointer;z-index:25}
-#z-bed{left:6%;bottom:12%;width:72%;height:38%}
-#z-table{left:6%;bottom:20%;width:52%;height:28%}
-#z-fridge{right:3%;bottom:14%;width:28%;height:58%}
-#z-tub{left:4%;bottom:14%;width:64%;height:38%}
-#z-sink{right:4%;bottom:32%;width:30%;height:30%}
-#z-toilet{left:6%;bottom:14%;width:36%;height:56%}
-#z-ssink{right:4%;bottom:32%;width:30%;height:30%}
-#z-swing{right:3%;bottom:36%;width:26%;height:52%}
-#z-hoop{right:28%;bottom:36%;width:22%;height:48%}
-#z-sand{left:16%;bottom:10%;width:34%;height:30%}
-#z-ball{left:42%;bottom:8%;width:16%;height:20%}
-#z-tv{left:25%;top:8%;width:50%;height:44%}
-#pet{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);width:clamp(100px,26vw,140px);z-index:20;transition:left .45s ease,bottom .45s ease;cursor:pointer;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));transform-origin:center bottom}
-#pet.idle{animation:idle 3s ease-in-out infinite}
-@keyframes idle{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-3px)}}
-#pet.bounce{animation:pb .5s ease}
-@keyframes pb{0%{transform:translateX(-50%) scale(1)}40%{transform:translateX(-50%) scale(1.2)}100%{transform:translateX(-50%) scale(1)}}
-#pet.sleep{animation:sl 2s ease-in-out infinite;transform:translateX(-50%) rotate(-80deg);bottom:22% !important;z-index:16}
-@keyframes sl{0%,100%{transform:translateX(-50%) rotate(-80deg) scale(1)}50%{transform:translateX(-50%) rotate(-80deg) scale(1.05)}}
-#pet.eat{animation:ea .4s ease-in-out infinite}
-@keyframes ea{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.1) rotate(-6deg)}}
-#pet.wash{animation:wa 1.2s ease-in-out infinite}
-@keyframes wa{0%,100%{transform:translateX(-50%) rotate(-5deg)}50%{transform:translateX(-50%) rotate(5deg) scale(1.05)}}
-#pet.teeth{animation:te .3s ease-in-out infinite}
-@keyframes te{0%,100%{transform:translateX(-50%) rotate(-3deg)}50%{transform:translateX(-50%) rotate(3deg)}}
-#pet.swing{animation:sw2 1s ease-in-out infinite}
-@keyframes sw2{0%,100%{transform:translateX(-50%) translateY(0) rotate(-12deg)}50%{transform:translateX(-50%) translateY(-20px) rotate(12deg)}}
-#pet.ball{animation:bl .6s ease-in-out infinite}
-@keyframes bl{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-24px) rotate(180deg)}}
-#pet.play{animation:pl .6s ease-in-out infinite}
-@keyframes pl{0%,100%{transform:translateX(-50%) translateY(0) rotate(0)}50%{transform:translateX(-50%) translateY(-14px) rotate(-8deg)}}
-#pet.glow{filter:drop-shadow(0 0 20px #ffe14d) drop-shadow(0 0 40px #ffd93d)}
-.label{position:absolute;top:4px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.95);color:#3d2c2c;font-weight:800;font-size:12px;padding:4px 14px;border-radius:12px;z-index:30}
-.rooms{position:fixed;bottom:0;left:0;right:0;background:rgba(61,44,44,.95);border-top:2px solid rgba(255,255,255,.3);padding:6px 4px;display:flex;gap:3px;justify-content:center;z-index:40}
-.rooms button{background:rgba(255,255,255,.15);color:#fff;border:2px solid rgba(255,255,255,.2);border-radius:10px;padding:5px 2px;font-size:10px;font-weight:800;cursor:pointer;flex:1;max-width:66px;display:flex;flex-direction:column;align-items:center;gap:2px}
-.rooms button span:first-child{font-size:18px}
-.rooms button.on{background:#ff8fab;border-color:#fff;transform:scale(1.05)}
-#shopBtn{position:fixed;top:10px;right:10px;background:#ffd93d;color:#6d3b00;border:none;border-radius:50%;width:48px;height:48px;font-size:22px;cursor:pointer;z-index:45;box-shadow:0 4px 0 #b58300}
-#restartBtn{position:fixed;top:64px;right:10px;background:#ef5350;color:#fff;border:none;border-radius:50%;width:36px;height:36px;font-size:16px;cursor:pointer;z-index:45;box-shadow:0 3px 0 #8b1a1a}
-#saveBtn{position:fixed;top:110px;right:10px;background:#4ade80;color:#fff;border:none;border-radius:50%;width:36px;height:36px;font-size:16px;cursor:pointer;z-index:45;box-shadow:0 3px 0 #15803d}
-#shop{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center;z-index:100}
-#shop.open{display:flex}
-.panel{background:#fff8f0;border-top-left-radius:24px;border-top-right-radius:24px;border-top:4px solid #ff8fab;width:100%;max-width:500px;max-height:85vh;display:flex;flex-direction:column}
-.ph{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;border-bottom:2px solid rgba(109,59,59,.1)}
-.ph h2{color:#3d2c2c;font-size:18px;font-weight:900}
-.bal{color:#6d3b00;font-weight:900;font-size:16px;background:rgba(255,217,61,.4);padding:4px 10px;border-radius:9px;border:2px solid #ffd93d}
-.cls{background:rgba(109,59,59,.15);border:2px solid rgba(109,59,59,.3);color:#3d2c2c;font-size:20px;font-weight:900;width:38px;height:38px;border-radius:50%;cursor:pointer;margin-left:8px}
-.tabs2{display:flex;gap:4px;padding:8px 12px 0}
-.tabs2 button{flex:1;padding:9px;border-radius:9px 9px 0 0;background:rgba(109,59,59,.1);color:#3d2c2c;font-weight:800;font-size:12px;border:none;cursor:pointer}
-.tabs2 button.on{background:#ff8fab;color:#fff}
-.items{overflow-y:auto;padding:10px 12px 16px;display:flex;flex-direction:column;gap:8px}
-.item{background:#fff;border:2px solid #ffd6e0;border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;color:#3d2c2c;cursor:pointer}
-.item.buy{border-color:#66bb6a;background:#f1f8e9}
-.item.no{opacity:.55}
-.item.max{border-color:#ffd54f;background:#fffde7}
-.item .e{font-size:28px}
-.item .i{flex:1}
-.item .n{font-size:14px;font-weight:900}
-.item .d{font-size:11px;opacity:.75}
-.item .c{font-size:13px;font-weight:900;color:#e6a800;text-align:right}
-.item .l{font-size:10px;opacity:.7;text-align:right}
-#codeBox{margin:0 12px 12px;background:#f3e5f5;border:2px dashed #9c27b0;border-radius:12px;padding:10px;display:flex;align-items:center;gap:6px}
-#codeBox .label2{flex:1;font-size:11px;font-weight:700;color:#6a1b9a;line-height:1.3}
-#codeBox input{width:60px;border:2px solid #9c27b0;border-radius:7px;padding:5px;font-size:14px;font-weight:900;text-align:center;outline:none;color:#6a1b9a;background:#fff}
-#codeBox button{background:#6a1b9a;color:#fff;border:none;border-radius:7px;padding:6px 12px;font-size:13px;font-weight:900;cursor:pointer;box-shadow:0 3px 0 #4a148c}
-#toast{position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-30px);background:#66bb6a;color:#fff;font-weight:800;padding:10px 18px;border-radius:10px;opacity:0;transition:all .3s;z-index:200;pointer-events:none;font-size:13px}
-#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-#toast.err{background:#ef5350}
-.pop{position:absolute;color:#fff;font-weight:900;font-size:20px;text-shadow:0 2px 0 #b86b00;pointer-events:none;animation:pu .9s ease-out forwards;z-index:50;white-space:nowrap}
-@keyframes pu{0%{transform:translate(-50%,0) scale(.6);opacity:0}25%{transform:translate(-50%,-18px) scale(1.15);opacity:1}100%{transform:translate(-50%,-80px) scale(.9);opacity:0}}
-/* МИНИ-ИГРЫ */
-#miniGame{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:500;display:none;align-items:center;justify-content:center;padding:10px;backdrop-filter:blur(4px)}
-#miniGame.open{display:flex}
-#mgBox{background:linear-gradient(180deg,#1a237e,#0d0221);border:3px solid #5c6bc0;border-radius:20px;padding:16px;max-width:400px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.6);text-align:center;color:#fff}
-#mgBox h3{font-size:18px;margin-bottom:8px;color:#ffe14d}
-#mgBox .mgSub{font-size:12px;opacity:.85;margin-bottom:10px}
-#mgCanvas{display:block;margin:0 auto;background:#0a0f2a;border-radius:12px;border:2px solid #5c6bc0;max-width:100%;touch-action:none}
-#mgActions{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
-.mgBtn{background:linear-gradient(180deg,#ffd93d,#f0b429);color:#6d3b00;border:none;border-radius:12px;padding:9px 18px;font-size:14px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #b58300}
-.mgBtn:active{transform:translateY(3px);box-shadow:0 1px 0 #b58300}
-#mgClose{background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.3);color:#fff;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer}
-.mgTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.mgScore{font-size:15px;font-weight:900;color:#ffe14d}
-</style>
-</head>
-<body>
-<div id="start">
-<h1>🐱 Мой Питомец</h1>
-<div class="card">
-<h2>📖 Как играть</h2>
-<p><b>🏠 Ухаживай за питомцем!</b></p>
-<p>🛏️ Спальня — кровать = поспать</p>
-<p>🍳 Кухня — стол = покормить, холодильник = попить</p>
-<p>🛁 Ванная — ванна = помыть, раковина = почистить зубы</p>
-<p>🚽 Туалет — унитаз = сходить, раковина = убрать</p>
-<p>🌳 Улица — качели, мяч, кольцо, песочница</p>
-<p>🎮 Игровая — телевизор = мини-игры (Червячок, звёзды, число)</p>
-<p>🛒 Магазин — еда, мыло, паста, новые питомцы</p>
-<p>💾 Кнопка 💾 — сохранить. Всё сохраняется само!</p>
-</div>
-<div class="saved" id="savedInfo"></div>
-<button id="startBtn">▶ НАЧАТЬ УХАЖИВАТЬ</button>
-</div>
-<div id="game">
-<button id="shopBtn">🛒</button>
-<button id="restartBtn">↺</button>
-<button id="saveBtn">💾</button>
-<div id="g">
-<h1>🐱 Мой Питомец</h1>
-<div class="bars">
-<div class="bar"><span>🍖</span><div class="tr"><div class="fl2 h" id="bh"></div></div></div>
-<div class="bar"><span>😊</span><div class="tr"><div class="fl2 y" id="by"></div></div></div>
-<div class="bar"><span>🛁</span><div class="tr"><div class="fl2 b" id="bb"></div></div></div>
-<div class="bar"><span>🚽</span><div class="tr"><div class="fl2 p" id="bp"></div></div></div>
-<div class="bar"><span>🪥</span><div class="tr"><div class="fl2 t" id="bt"></div></div></div>
-</div>
-<div id="coins">💰 50</div>
-<div id="room">
-<div class="label" id="label">🛏️ Спальня</div>
-<div class="scene on" id="s-bed">
-<div class="wall"></div><div class="floor"></div>
-<div id="window"></div><div id="picture"></div>
-<div id="lamp"><div class="shade"></div><div class="pole"></div></div>
-<div id="rug"></div>
-<div id="bed"><div class="headboard"></div><div class="mattress"></div><div class="blanket"></div><div class="pillow"></div><div class="footboard"></div><div class="leg l"></div><div class="leg r"></div></div>
-<div id="nightstand"></div>
-<div class="zone" id="z-bed"></div>
-</div>
-<div class="scene" id="s-kit">
-<div class="wall"></div><div class="floor"></div>
-<div id="fridge"></div>
-<div id="stove"><div class="burner l"></div><div class="burner r"></div><div class="pot"></div><div class="steam">💨</div></div>
-<div id="table"><div class="bowl">🍽️</div></div>
-<div class="zone" id="z-table"></div>
-<div class="zone" id="z-fridge"></div>
-</div>
-<div class="scene" id="s-bath">
-<div class="wall"></div><div class="floor"></div>
-<div id="mirror"></div>
-<div id="bathtub"><div class="bubbles">🫧🫧🫧</div></div>
-<div id="sink"></div>
-<div class="zone" id="z-tub"></div>
-<div class="zone" id="z-sink"></div>
-</div>
-<div class="scene" id="s-toi">
-<div class="wall"></div><div class="floor"></div>
-<div id="toilet"><div class="tank"></div><div class="bowl"></div><div class="base"></div></div>
-<div id="ssink"></div>
-<div class="zone" id="z-toilet"></div>
-<div class="zone" id="z-ssink"></div>
-</div>
-<div class="scene" id="s-str">
-<div class="wall"></div><div class="floor"></div>
-<div id="sun"></div><div id="cloud1"></div><div id="cloud2"></div>
-<div id="rainbow"><svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg"><path d="M10 100 Q10 10 100 10 Q190 10 190 100" stroke="#ff0000" stroke-width="12" fill="none" opacity=".9"/><path d="M18 100 Q18 18 100 18 Q182 18 182 100" stroke="#ff7700" stroke-width="12" fill="none" opacity=".9"/><path d="M26 100 Q26 26 100 26 Q174 26 174 100" stroke="#ffee00" stroke-width="12" fill="none" opacity=".9"/><path d="M34 100 Q34 34 100 34 Q166 34 166 100" stroke="#00cc00" stroke-width="12" fill="none" opacity=".9"/><path d="M42 100 Q42 42 100 42 Q158 42 158 100" stroke="#0099ff" stroke-width="12" fill="none" opacity=".9"/><path d="M50 100 Q50 50 100 50 Q150 50 150 100" stroke="#3300cc" stroke-width="12" fill="none" opacity=".9"/><path d="M58 100 Q58 58 100 58 Q142 58 142 100" stroke="#9900cc" stroke-width="12" fill="none" opacity=".9"/></svg></div>
-<div id="path"></div>
-<div id="tree"><div class="trunk"></div><div class="crown"></div></div>
-<div id="sandbox"><div class="frame"></div><div class="sand"></div></div>
-<div id="hoop"><div class="pole"></div><div class="board"></div><div class="ring"></div></div>
-<div id="swing"><div class="fl"></div><div class="fr"></div><div class="top"></div><div class="r1"></div><div class="r2"></div><div class="seat"></div><div id="swingCode">🔑 КОД: 67</div></div>
-<div id="ball"></div>
-<div id="flower1">🌼</div><div id="flower2">🌷</div>
-<div class="zone" id="z-sand"></div>
-<div class="zone" id="z-hoop"></div>
-<div class="zone" id="z-swing"></div>
-<div class="zone" id="z-ball"></div>
-</div>
-<div class="scene" id="s-game">
-<div class="wall"></div><div class="floor"></div>
-<div id="gameRug"></div>
-<div id="tv"><div class="tvLegs"></div><div class="tvLabel">📺 Игры</div></div>
-<div id="gameConsole"></div>
-<div id="gameSofa"></div>
-<div class="zone" id="z-tv"></div>
-</div>
-<svg id="pet" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><g id="petG"></g></svg>
-</div>
-</div>
-<div class="rooms">
-<button class="on" data-r="bed"><span>🛏️</span><span>Спальня</span></button>
-<button data-r="kit"><span>🍳</span><span>Кухня</span></button>
-<button data-r="bath"><span>🛁</span><span>Ванная</span></button>
-<button data-r="toi"><span>🚽</span><span>Туалет</span></button>
-<button data-r="str"><span>🌳</span><span>Улица</span></button>
-<button data-r="game"><span>🎮</span><span>Игровая</span></button>
-</div>
-<div id="shop">
-<div class="panel">
-<div class="ph"><h2>🛒 Магазин</h2><div style="display:flex;align-items:center;gap:8px;"><div class="bal" id="bal">💰 50</div><button class="cls" id="closeShop">✕</button></div></div>
-<div class="tabs2"><button class="on" data-t="items">Товары</button><button data-t="pets">Питомцы</button></div>
-<div class="items" id="items"></div>
-<div id="codeBox"><span>🔑</span><div class="label2">Секретный код<br>(много монет)</div><input id="secIn" placeholder="код" maxlength="4" inputmode="numeric"><button id="secBtn">OK</button></div>
-</div>
-</div>
-<div id="miniGame">
-<div id="mgBox">
-<div class="mgTop"><div class="mgScore" id="mgScore"></div><button id="mgClose">✕</button></div>
-<h3 id="mgTitle">Игра</h3>
-<div class="mgSub" id="mgSub"></div>
-<canvas id="mgCanvas" width="320" height="240"></canvas>
-<div id="mgActions"></div>
-</div>
-</div>
-<div id="toast"></div>
-</div>
-<script>
-(function(){
-const $=id=>document.getElementById(id);
-let st={coins:50,hunger:70,happy:70,clean:70,pee:80,teeth:70,room:'bed',items:{},pet:'cat',pets:{cat:true},tab:'items',busy:false};
-let petAnimTimer=null,started=false,autoTick=null,saveTimer=null;
-let saveAvailable=true;
-const SAVE_KEY='my_pet_save_v3';
-function testStorage(){try{localStorage.setItem('__t__','1');localStorage.removeItem('__t__');return true;}catch(e){return false;}}
-saveAvailable=testStorage();
-function saveGame(){if(!saveAvailable)return false;try{localStorage.setItem(SAVE_KEY,JSON.stringify({coins:st.coins,hunger:st.hunger,happy:st.happy,clean:st.clean,pee:st.pee,teeth:st.teeth,room:st.room,items:st.items,pet:st.pet,pets:st.pets,savedAt:Date.now()}));return true;}catch(e){return false;}}
-function loadGame(){if(!saveAvailable)return false;try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const d=JSON.parse(raw);st.coins=d.coins||50;st.hunger=typeof d.hunger==='number'?d.hunger:70;st.happy=typeof d.happy==='number'?d.happy:70;st.clean=typeof d.clean==='number'?d.clean:70;st.pee=typeof d.pee==='number'?d.pee:80;st.teeth=typeof d.teeth==='number'?d.teeth:70;st.room=d.room||'bed';st.items=d.items||{};st.pet=d.pet||'cat';st.pets=d.pets||{cat:true};return true;}catch(e){return false;}}
-function clearSave(){if(saveAvailable){try{localStorage.removeItem(SAVE_KEY);}catch(e){}}}
-function autoSave(){if(started)saveGame();}
-function startAutoSave(){if(saveTimer)clearInterval(saveTimer);saveTimer=setInterval(autoSave,3000);}
-window.addEventListener('beforeunload',autoSave);
-window.addEventListener('pagehide',autoSave);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)autoSave();});
-function showSavedInfo(){if(!saveAvailable){$('savedInfo').textContent='⚠️ Сохранение недоступно в предпросмотре';return;}const raw=localStorage.getItem(SAVE_KEY);if(raw){try{const d=JSON.parse(raw);const w=new Date(d.savedAt||Date.now());const hh=String(w.getHours()).padStart(2,'0'),mm=String(w.getMinutes()).padStart(2,'0');$('savedInfo').innerHTML=`💾 <b>Сохранено</b>: ${d.coins||0}💰 • ${hh}:${mm}`;}catch(e){$('savedInfo').textContent='';}}else $('savedInfo').textContent='';}
-const SHOP=[
-{id:'f1',e:'🐟',n:'Рыбка',d:'+30 сытости',c:10},
-{id:'f2',e:'🥩',n:'Мясо',d:'+60 сытости',c:25},
-{id:'f3',e:'🍗',n:'Курочка',d:'+90 сытости',c:45},
-{id:'t1',e:'🧶',n:'Клубок',d:'+40 радости',c:15},
-{id:'t2',e:'🎣',n:'Удочка',d:'+80 радости',c:35},
-{id:'b1',e:'🧼',n:'Мыло',d:'+50 чистоты',c:12},
-{id:'b2',e:'🧴',n:'Шампунь',d:'+90 чистоты',c:30},
-{id:'pt',e:'🪥',n:'Паста',d:'+50 зубов',c:15}
-];
-const PETS=[
-{id:'cat',e:'🐱',n:'Котик',d:'Первый питомец',c:0},
-{id:'rabbit',e:'🐰',n:'Кролик',d:'Милый кролик',c:100},
-{id:'dog',e:'🐶',n:'Собачка',d:'Верный пёсик',c:250},
-{id:'hamster',e:'🐹',n:'Хомяк',d:'Пухлый хомячок',c:400},
-{id:'panda',e:'🐼',n:'Панда',d:'Милая панда',c:900},
-{id:'dragon',e:'🐲',n:'Дракончик',d:'Огнедышащий',c:2000},
-{id:'unicorn',e:'🦄',n:'Единорог',d:'Волшебный',c:3500}
-];
-function getEmotion(){if(st.hunger<25)return 'sad';if(st.happy<25)return 'angry';if(st.clean<25)return 'sick';if(st.teeth<25)return 'tooth';if(st.hunger>80&&st.happy>80&&st.clean>80&&st.teeth>80)return 'love';if(st.happy>70)return 'smile';return 'normal';}
-function eyes(t){const c1=80,c2=120,cy=82,r=8;if(t==='sad')return `<circle cx="${c1}" cy="${cy}" r="${r}" fill="#1a1a2e"/><circle cx="${c2}" cy="${cy}" r="${r}" fill="#1a1a2e"/><path d="M${c1-10} ${cy-12} Q${c1} ${cy-16} ${c1+10} ${cy-12}" stroke="#1a1a2e" stroke-width="3" fill="none"/><path d="M${c2-10} ${cy-12} Q${c2} ${cy-16} ${c2+10} ${cy-12}" stroke="#1a1a2e" stroke-width="3" fill="none"/>`;if(t==='angry')return `<circle cx="${c1}" cy="${cy}" r="${r}" fill="#1a1a2e"/><circle cx="${c2}" cy="${cy}" r="${r}" fill="#1a1a2e"/><line x1="${c1-10}" y1="${cy-10}" x2="${c1+8}" y2="${cy-6}" stroke="#1a1a2e" stroke-width="4"/><line x1="${c2+10}" y1="${cy-10}" x2="${c2-8}" y2="${cy-6}" stroke="#1a1a2e" stroke-width="4"/>`;if(t==='sick')return `<circle cx="${c1}" cy="${cy}" r="${r+3}" fill="#1a1a2e"/><circle cx="${c2}" cy="${cy}" r="${r+3}" fill="#1a1a2e"/><circle cx="${c1+3}" cy="${cy-3}" r="4" fill="#fff"/><circle cx="${c2+3}" cy="${cy-3}" r="4" fill="#fff"/>`;if(t==='tooth')return `<path d="M${c1-10} ${cy} Q${c1} ${cy-8} ${c1+10} ${cy}" stroke="#1a1a2e" stroke-width="4" fill="none"/><path d="M${c2-10} ${cy} Q${c2} ${cy-8} ${c2+10} ${cy}" stroke="#1a1a2e" stroke-width="4" fill="none"/>`;if(t==='love')return `<circle cx="${c1}" cy="${cy}" r="${r}" fill="#1a1a2e"/><circle cx="${c2}" cy="${cy}" r="${r}" fill="#1a1a2e"/><circle cx="${c1+3}" cy="${cy-3}" r="4" fill="#fff"/><circle cx="${c2+3}" cy="${cy-3}" r="4" fill="#fff"/><text x="${c1-4}" y="${cy-12}" font-size="10" fill="#ffe14d">✨</text><text x="${c2-4}" y="${cy-12}" font-size="10" fill="#ffe14d">✨</text>`;if(t==='smile')return `<path d="M${c1-10} ${cy} Q${c1} ${cy-8} ${c1+10} ${cy}" stroke="#1a1a2e" stroke-width="4" fill="none"/><path d="M${c2-10} ${cy} Q${c2} ${cy-8} ${c2+10} ${cy}" stroke="#1a1a2e" stroke-width="4" fill="none"/>`;return `<circle cx="${c1}" cy="${cy}" r="${r}" fill="#1a1a2e"/><circle cx="${c2}" cy="${cy}" r="${r}" fill="#1a1a2e"/><circle cx="${c1+3}" cy="${cy-3}" r="3" fill="#fff"/><circle cx="${c2+3}" cy="${cy-3}" r="3" fill="#fff"/>`;}
-function mouth(t){const cx=100,cy=104;if(t==='sad')return `<path d="M${cx-15} ${cy+8} Q${cx} ${cy-2} ${cx+15} ${cy+8}" stroke="#6d3b3b" stroke-width="3" fill="none"/>`;if(t==='angry')return `<path d="M${cx-15} ${cy} L${cx+15} ${cy}" stroke="#6d3b3b" stroke-width="3"/>`;if(t==='sick')return `<ellipse cx="${cx}" cy="${cy+4}" rx="8" ry="6" fill="#6d3b3b"/>`;if(t==='tooth')return `<rect x="${cx-16}" y="${cy-6}" width="32" height="15" rx="3" fill="#fff" stroke="#6d3b3b" stroke-width="2"/>`;if(t==='love')return `<path d="M${cx-15} ${cy-3} Q${cx} ${cy+10} ${cx+15} ${cy-3}" stroke="#6d3b3b" stroke-width="3" fill="none"/>`;if(t==='smile')return `<path d="M${cx-12} ${cy-3} Q${cx} ${cy+8} ${cx+12} ${cy-3}" stroke="#6d3b3b" stroke-width="3" fill="none"/>`;return `<path d="M${cx} ${cy-6} Q${cx-8} ${cy+4} ${cx-12} ${cy-1}" stroke="#6d3b3b" stroke-width="2.5" fill="none"/><path d="M${cx} ${cy-6} Q${cx+8} ${cy+4} ${cx+12} ${cy-1}" stroke="#6d3b3b" stroke-width="2.5" fill="none"/>`;}
-const SVGS={
-cat:`<ellipse cx="100" cy="188" rx="58" ry="8" fill="rgba(0,0,0,.2)"/><ellipse cx="100" cy="140" rx="53" ry="44" fill="#f4a261"/><ellipse cx="100" cy="80" rx="53" ry="46" fill="#f4a261"/><path d="M55 52 L46 14 L82 42 Z" fill="#f4a261"/><path d="M55 46 L50 24 L74 42 Z" fill="#ffb3c1"/><path d="M145 52 L154 14 L118 42 Z" fill="#f4a261"/><path d="M145 46 L150 24 L126 42 Z" fill="#ffb3c1"/><ellipse cx="100" cy="94" rx="33" ry="23" fill="#fff3e0"/><ellipse cx="100" cy="90" rx="5" ry="3.5" fill="#ff8fab"/><ellipse cx="72" cy="170" rx="14" ry="9" fill="#f4a261"/><ellipse cx="128" cy="170" rx="14" ry="9" fill="#f4a261"/><circle cx="68" cy="96" r="7" fill="#ffb3c1" opacity=".6"/><circle cx="132" cy="96" r="7" fill="#ffb3c1" opacity=".6"/>`,
-rabbit:`<ellipse cx="100" cy="188" rx="58" ry="8" fill="rgba(0,0,0,.2)"/><ellipse cx="68" cy="40" rx="13" ry="38" fill="#fff" stroke="#e0e0e0" stroke-width="2"/><ellipse cx="132" cy="40" rx="13" ry="38" fill="#fff" stroke="#e0e0e0" stroke-width="2"/><ellipse cx="100" cy="145" rx="53" ry="46" fill="#fff" stroke="#e0e0e0" stroke-width="2"/><ellipse cx="100" cy="94" rx="49" ry="44" fill="#fff" stroke="#e0e0e0" stroke-width="2"/><ellipse cx="100" cy="102" rx="5" ry="4" fill="#ff8fab"/><ellipse cx="68" cy="174" rx="16" ry="10" fill="#fff" stroke="#e0e0e0" stroke-width="2"/><ellipse cx="132" cy="174" rx="16" ry="10" fill="#fff" stroke="#e0e0e0" stroke-width="2"/>`,
-dog:`<ellipse cx="100" cy="188" rx="58" ry="8" fill="rgba(0,0,0,.2)"/><ellipse cx="100" cy="140" rx="53" ry="44" fill="#c68642"/><ellipse cx="100" cy="80" rx="53" ry="46" fill="#c68642"/><path d="M50 55 Q35 20 60 30 Q75 40 65 65 Z" fill="#8b5a2b"/><path d="M150 55 Q165 20 140 30 Q125 40 135 65 Z" fill="#8b5a2b"/><ellipse cx="100" cy="94" rx="33" ry="23" fill="#f5deb3"/><ellipse cx="84" cy="76" rx="13" ry="13" fill="#8b5a2b"/><ellipse cx="100" cy="89" rx="8" ry="6" fill="#3d2c2c"/><ellipse cx="72" cy="170" rx="15" ry="10" fill="#c68642"/><ellipse cx="128" cy="170" rx="15" ry="10" fill="#c68642"/>`,
-hamster:`<ellipse cx="100" cy="188" rx="64" ry="8" fill="rgba(0,0,0,.2)"/><ellipse cx="100" cy="145" rx="62" ry="50" fill="#f4a261"/><ellipse cx="100" cy="90" rx="54" ry="48" fill="#f4a261"/><ellipse cx="58" cy="52" rx="15" ry="15" fill="#f4a261" stroke="#d67c2a"/><ellipse cx="142" cy="52" rx="15" ry="15" fill="#f4a261" stroke="#d67c2a"/><circle cx="68" cy="98" r="17" fill="#f9c784"/><circle cx="132" cy="98" r="17" fill="#f9c784"/><ellipse cx="100" cy="104" rx="30" ry="22" fill="#fff3e0"/><ellipse cx="100" cy="99" rx="5" ry="4" fill="#ff8fab"/><ellipse cx="70" cy="170" rx="14" ry="9" fill="#f4a261"/><ellipse cx="130" cy="170" rx="14" ry="9" fill="#f4a261"/>`,
-panda:`<ellipse cx="100" cy="188" rx="58" ry="8" fill="rgba(0,0,0,.2)"/><ellipse cx="100" cy="145" rx="53" ry="46" fill="#fff"/><ellipse cx="100" cy="90" rx="51" ry="47" fill="#fff"/><ellipse cx="58" cy="56" rx="17" ry="17" fill="#1a1a2e"/><ellipse cx="142" cy="56" rx="17" ry="17" fill="#1a1a2e"/><ellipse cx="78" cy="86" rx="16" ry="20" fill="#1a1a2e"/><ellipse cx="122" cy="86" rx="16" ry="20" fill="#1a1a2e"/><circle cx="80" cy="86" r="6" fill="#fff"/><circle cx="120" cy="86" r="6" fill="#fff"/><ellipse cx="66" cy="172" rx="17" ry="12" fill="#1a1a2e"/><ellipse cx="134" cy="172" rx="17" ry="12" fill="#1a1a2e"/>`,
-dragon:`<ellipse cx="100" cy="188" rx="56" ry="8" fill="rgba(0,0,0,.2)"/><path d="M55 100 Q15 70 5 100 Q20 105 30 115 Q10 120 20 135 Q40 130 55 125 Z" fill="#1b7a3e" stroke="#0d4a22" stroke-width="2"/><path d="M145 100 Q185 70 195 100 Q180 105 170 115 Q190 120 180 135 Q160 130 145 125 Z" fill="#1b7a3e" stroke="#0d4a22" stroke-width="2"/><ellipse cx="100" cy="145" rx="52" ry="46" fill="#27ae60"/><ellipse cx="100" cy="84" rx="50" ry="44" fill="#27ae60"/><path d="M62 52 L55 18 L72 40 Z" fill="#f4d03f" stroke="#b8860b" stroke-width="2"/><path d="M138 52 L145 18 L128 40 Z" fill="#f4d03f" stroke="#b8860b" stroke-width="2"/><ellipse cx="100" cy="100" rx="30" ry="22" fill="#a8e6cf"/><ellipse cx="80" cy="82" rx="9" ry="10" fill="#f4d03f"/><ellipse cx="120" cy="82" rx="9" ry="10" fill="#f4d03f"/>`,
-unicorn:`<ellipse cx="100" cy="188" rx="58" ry="8" fill="rgba(0,0,0,.2)"/><path d="M155 140 Q205 120 190 155 Q180 180 165 175 Z" fill="#ffb3c1"/><ellipse cx="100" cy="145" rx="52" ry="45" fill="#fff"/><ellipse cx="100" cy="86" rx="50" ry="44" fill="#fff"/><path d="M90 46 L100 4 L110 46 Z" fill="#ffd700" stroke="#d4a017" stroke-width="2"/><ellipse cx="100" cy="100" rx="30" ry="22" fill="#fff"/><ellipse cx="100" cy="104" rx="22" ry="15" fill="#f8bbd0"/>`
-};
-function renderPet(){const e=getEmotion();$('petG').innerHTML=(SVGS[st.pet]||SVGS.cat)+eyes(e)+mouth(e);updateGlow();}
-function updateGlow(){const p=$('pet');const good=st.hunger>75&&st.happy>75&&st.clean>75&&st.pee>75&&st.teeth>75;p.classList.toggle('glow',good);}
-function setAnim(cls){const pet=$('pet');['bounce','sleep','eat','wash','teeth','swing','ball','idle','play'].forEach(c=>pet.classList.remove(c));if(cls)pet.classList.add(cls);}
-function idlePet(){const pet=$('pet');['bounce','sleep','eat','wash','teeth','swing','ball','play'].forEach(c=>pet.classList.remove(c));pet.classList.add('idle');}
-function safeBounceOnce(){const pet=$('pet');if(petAnimTimer)return;setAnim('bounce');petAnimTimer=setTimeout(()=>{pet.classList.remove('bounce');idlePet();petAnimTimer=null},550);}
-function ui(){$('coins').textContent='💰 '+st.coins;$('bal').textContent='💰 '+st.coins;$('bh').style.width=st.hunger+'%';$('by').style.width=st.happy+'%';$('bb').style.width=st.clean+'%';$('bp').style.width=st.pee+'%';$('bt').style.width=st.teeth+'%';updateGlow();renderPet();}
-function resetPet(){const pet=$('pet');pet.style.left='50%';pet.style.bottom='6%';pet.style.transform='translateX(-50%)';idlePet();}
-function switchRoom(r){st.room=r;document.querySelectorAll('.scene').forEach(s=>s.classList.remove('on'));$('s-'+r).classList.add('on');$('label').textContent={bed:'🛏️ Спальня',kit:'🍳 Кухня',bath:'🛁 Ванная',toi:'🚽 Туалет',str:'🌳 Улица',game:'🎮 Игровая'}[r];document.querySelectorAll('.rooms button').forEach(b=>b.classList.toggle('on',b.dataset.r===r));resetPet();}
-function toast(m,e){const t=$('toast');t.textContent=m;t.className=e?'on err':'on';clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1600);}
-function pop(x,y,txt,col){const p=document.createElement('div');p.className='pop';p.textContent=txt;if(col)p.style.color=col;const r=$('room').getBoundingClientRect();p.style.left=(x-r.left)+'px';p.style.top=(y-r.top)+'px';$('room').appendChild(p);setTimeout(()=>p.remove(),900);}
-function act(id){
-if(st.busy||!started)return;
-const r=$('room').getBoundingClientRect();
-const cx=r.left+r.width/2,cy=r.top+r.height/2;
-let gain=0,msg='',px=50,py=6,anim='',eff='';
-if(id==='sleep'){px=30;py=20;st.happy=Math.min(100,st.happy+30);st.clean=Math.max(0,st.clean-10);st.hunger=Math.max(0,st.hunger-10);gain=5;msg='😴 Поспал!';anim='sleep';eff='💤'}
-else if(id==='eat'){
-const f=Object.keys(st.items).filter(k=>k.startsWith('f')&&st.items[k]>0);
-if(!f.length){toast('Нет еды! Купи в магазине 🛒',1);return}
-f.sort((a,b)=>SHOP.find(i=>i.id===b).c-SHOP.find(i=>i.id===a).c);
-const k=f[0];st.items[k]--;
-st.hunger=Math.min(100,st.hunger+(k==='f3'?90:k==='f2'?60:30));
-px=35;py=20;gain=8;msg='🍽️ Поел!';anim='eat';eff='😋'
-}
-else if(id==='drink'){st.hunger=Math.min(100,st.hunger+20);st.happy=Math.min(100,st.happy+10);px=80;py=20;gain=4;msg='💧 Попил!';anim='eat';eff='💧'}
-else if(id==='wash'){
-const s=Object.keys(st.items).filter(k=>k.startsWith('b')&&st.items[k]>0);
-if(!s.length){toast('Нет мыла! Купи в магазине 🛒',1);return}
-s.sort((a,b)=>SHOP.find(i=>i.id===b).c-SHOP.find(i=>i.id===a).c);
-const k=s[0];st.items[k]--;
-st.clean=Math.min(100,st.clean+(k==='b2'?90:50));st.happy=Math.max(0,st.happy-10);
-px=30;py=18;gain=6;msg='🛁 Помылся!';anim='wash';eff='🫧'
-}
-else if(id==='teeth'){
-if(!st.items.pt){toast('Нет пасты! Купи в магазине 🛒',1);return}
-st.items.pt--;st.teeth=Math.min(100,st.teeth+50);st.happy=Math.min(100,st.happy+5);
-px=75;py=26;gain=6;msg='🪥 Почистил зубы!';anim='teeth';eff='✨'
-}
-else if(id==='toilet'){st.pee=Math.min(100,st.pee+50);st.happy=Math.min(100,st.happy+10);px=25;py=18;gain=4;msg='🚽 Сходил!';anim='bounce';eff='😌'}
-else if(id==='ssink'){st.clean=Math.min(100,st.clean+30);px=75;py=26;gain=5;msg='🧼 Убрано!';anim='wash';eff='✨'}
-else if(id==='swing'){st.happy=Math.min(100,st.happy+40);px=75;py=26;gain=8;msg='🎠 Качели!';anim='swing';eff='😄'}
-else if(id==='ball'){st.happy=Math.min(100,st.happy+25);st.clean=Math.max(0,st.clean-15);px=30;py=16;gain=6;msg='⚽ Мяч!';anim='ball';eff='⚽'}
-else if(id==='hoop'){st.happy=Math.min(100,st.happy+35);st.clean=Math.max(0,st.clean-10);px=55;py=22;gain=10;msg='🏀 Кольцо!';anim='ball';eff='🏀'}
-else if(id==='sand'){st.happy=Math.min(100,st.happy+30);st.clean=Math.max(0,st.clean-20);px=30;py=12;gain=7;msg='🏖️ Песочница!';anim='bounce';eff='🏖️'}
-st.busy=true;
-const pet=$('pet');
-pet.style.left=px+'%';pet.style.bottom=py+'%';pet.style.transform='translateX(-50%)';
-setAnim(anim);
-const pr=$('room').getBoundingClientRect();
-const ppx=pr.width*px/100,ppy=pr.height*(100-py)/100-40;
-if(eff)setTimeout(()=>{const e=document.createElement('div');e.className='pop';e.textContent=eff;e.style.color='#fff';e.style.fontSize='28px';e.style.left=ppx+'px';e.style.top=ppy+'px';$('room').appendChild(e);setTimeout(()=>e.remove(),900);},400);
-setTimeout(()=>{st.coins+=gain;pop(cx,cy-20,'+'+gain+' 💰','#ffd93d');if(msg)toast(msg);ui();saveGame();},600);
-setTimeout(()=>{resetPet();st.busy=false;},2500);
-}
-function renderShop(){
-const it=$('items');it.innerHTML='';
-if(st.tab==='items'){
-SHOP.forEach(i=>{
-const c=st.items[i.id]||0,buy=st.coins>=i.c;
-const el=document.createElement('div');el.className='item '+(buy?'buy':'no');
-el.innerHTML=`<span class="e">${i.e}</span><div class="i"><div class="n">${i.n}${c?' ×'+c:''}</div><div class="d">${i.d}</div></div><div><div class="c">💰 ${i.c}</div><div class="l">${buy?'КУПИТЬ':'не хватает'}</div></div>`;
-el.onclick=()=>{if(st.coins<i.c){toast('Не хватает 😢',1);return}st.coins-=i.c;st.items[i.id]=(st.items[i.id]||0)+1;toast('Куплено '+i.e+' '+i.n);ui();renderShop();saveGame();};
-it.appendChild(el);
-});
-}else{
-PETS.forEach(p=>{
-const cur=st.pet===p.id,un=st.pets[p.id],buy=st.coins>=p.c&&!un;
-const el=document.createElement('div');el.className='item '+(cur?'max':un?'buy':buy?'buy':'no');
-el.innerHTML=`<span class="e">${p.e}</span><div class="i"><div class="n">${p.n}</div><div class="d">${p.d}</div></div><div><div class="c">${un?(cur?'✅':'👆 Выбрать'):'💰 '+p.c}</div><div class="l">${un?(cur?'сейчас':'нажми'):buy?'КУПИТЬ':'не хватает'}</div></div>`;
-el.onclick=()=>{
-if(st.pets[p.id]){st.pet=p.id;renderPet();toast('Выбран '+p.e+' '+p.n);renderShop();saveGame();return}
-if(st.coins<p.c){toast('Не хватает 😢',1);return}
-st.coins-=p.c;st.pets[p.id]=true;st.pet=p.id;renderPet();toast('Куплен '+p.e+' '+p.n);ui();renderShop();saveGame();
-};
-it.appendChild(el);
-});
-}
-}
-/* ===== МИНИ-ИГРЫ ===== */
-let mgAnim=null,mgCleanup=null;
-function closeMiniGame(){
-  $('miniGame').classList.remove('open');
-  if(mgAnim)cancelAnimationFrame(mgAnim);mgAnim=null;
-  if(mgCleanup){mgCleanup();mgCleanup=null;}
-}
-$('mgClose').onclick=closeMiniGame;
-$('miniGame').addEventListener('pointerdown',e=>{if(e.target===$('miniGame'))closeMiniGame()});
-
-function rewardMini(name,coins){
-  st.coins+=coins;st.happy=Math.min(100,st.happy+8);
-  ui();saveGame();
-  toast(`🎮 ${name}: +${coins} 💰`);
-}
-
-function openWormGame(){
+/* --- ПЛАТФОРМЕР «ПРЫГУН» v3 --- */
+function openPlatformer(){
   $('miniGame').classList.add('open');
-  $('mgTitle').textContent='🐛 Червячок';
-  $('mgSub').textContent='Собирай яблочки! Управляй: свайп или стрелки';
   const c=$('mgCanvas'),ctx=c.getContext('2d');
-  const W=c.width,H=c.height,CELL=20,COLS=W/CELL,ROWS=H/CELL;
-  let worm=[{x:8,y:6}],dir={x:1,y:0},apple={x:12,y:6},score=0,alive=true;
-  const speed=130;let last=0;
-  function spawnApple(){let ok=false;while(!ok){apple={x:Math.floor(Math.random()*COLS),y:Math.floor(Math.random()*ROWS)};ok=!worm.some(w=>w.x===apple.x&&w.y===apple.y);}}
-  function move(){
-    const head={x:worm[0].x+dir.x,y:worm[0].y+dir.y};
-    if(head.x<0||head.x>=COLS||head.y<0||head.y>=ROWS||worm.some(w=>w.x===head.x&&w.y===head.y)){alive=false;return;}
-    worm.unshift(head);
-    if(head.x===apple.x&&head.y===apple.y){score+=10;spawnApple();}else worm.pop();
+  const W=c.width,H=c.height,TOTAL=10;
+  let level=1,lives=3,player,boss,blocks,spikes,portal,bossTime=null,dead=false,win=false,transit=0;
+
+  function makeLevel(n){
+    blocks=[];spikes=[];
+    const groundY=H-20;
+    // Земля с дырками
+    const gapCount=Math.min(4,1+Math.floor(n/3));
+    let x=0,ranges=[];
+    for(let g=0;g<gapCount;g++){
+      const gx=60+g*(W-40)/gapCount+(Math.random()*30-15);
+      const gw=30+n*4;
+      ranges.push([x,gx]);x=gx+gw;
+    }
+    ranges.push([x,W]);
+    ranges.forEach(([a,b])=>{if(b>a)blocks.push({x:a,y:groundY,w:b-a,h:20,ground:true});});
+
+    // Лестница из платформ к двери наверху (справа)
+    const steps=4+Math.floor(n/2);
+    for(let i=0;i<steps;i++){
+      const px=W-90-(i%2)*55-Math.random()*20;
+      const py=H-70-i*32-Math.random()*8;
+      blocks.push({x:px,y:py,w:56,h:12,ground:false});
+    }
+    // Доп. платформы для интереса
+    for(let i=0;i<2;i++){
+      blocks.push({x:30+Math.random()*(W-200),y:H-110-Math.random()*(H-160),w:50,h:12,ground:false});
+    }
+    // Шипы на земле
+    const spikeCount=Math.min(6,1+Math.floor(n/1.5));
+    for(let i=0;i<spikeCount;i++){
+      spikes.push({x:60+Math.random()*(W-120),y:groundY-8,w:12,h:12});
+    }
+    // Дверь-портал НАВЕРХУ справа
+    portal={x:W-42,y:20,w:30,h:52};
+    player={x:20,y:groundY-24,w:16,h:24,vx:0,vy:0,onGround:false};
+    boss=null;
+    if(n>=3){
+      boss={x:W-80,y:groundY-30,w:24,h:30,speed:0.55+(n-3)*0.12};
+      bossTime=null;
+    }
+    dead=false;win=false;transit=0;
   }
-  function draw(){
-    ctx.fillStyle='#0a0f2a';ctx.fillRect(0,0,W,H);
-    ctx.strokeStyle='rgba(92,107,192,.2)';ctx.lineWidth=1;
-    for(let i=0;i<=COLS;i++){ctx.beginPath();ctx.moveTo(i*CELL,0);ctx.lineTo(i*CELL,H);ctx.stroke();ctx.beginPath();ctx.moveTo(0,i*CELL);ctx.lineTo(W,i*CELL);ctx.stroke();}
-    ctx.font='18px serif';ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillText('🍎',apple.x*CELL+CELL/2,apple.y*CELL+CELL/2);
-    worm.forEach((w,i)=>{
-      ctx.beginPath();
-      ctx.fillStyle=i===0?'#4ade80':(i<3?'#66bb6a':'#43a047');
-      ctx.arc(w.x*CELL+CELL/2,w.y*CELL+CELL/2,CELL/2-1,0,Math.PI*2);ctx.fill();
-      if(i===0){ctx.font='14px serif';ctx.fillText('🐛',w.x*CELL+CELL/2,w.y*CELL+CELL/2);}
+
+  function step(){
+    if(transit>0){transit--;return;}
+    if(dead||win)return;
+    player.vy+=0.55;if(player.vy>10)player.vy=10;
+    player.y+=player.vy;player.x+=player.vx;
+    if(player.x<0)player.x=0;
+    if(player.x+player.w>W)player.x=W-player.w;
+    player.onGround=false;
+    blocks.forEach(b=>{
+      if(player.x+player.w>b.x&&player.x<b.x+b.w){
+        if(player.vy>=0&&player.y+player.h>=b.y&&player.y+player.h<=b.y+b.h+player.vy+2){
+          player.y=b.y-player.h;player.vy=0;player.onGround=true;
+        }
+      }
     });
-  }
-  function loop(t){
-    if(!alive){mgAnim=null;rewardMini('Червячок',score);closeMiniGame();return;}
-    if(!last)last=t;
-    if(t-last>speed){last=t;move();}
-    draw();$('mgScore').textContent='🍎 '+score;
-    mgAnim=requestAnimationFrame(loop);
-  }
-  let touchStart=null;
-  const onKey=e=>{
-    const k=e.key;
-    if((k==='ArrowUp'||k==='w')&&dir.y!==1){dir={x:0,y:-1}}
-    else if((k==='ArrowDown'||k==='s')&&dir.y!==-1){dir={x:0,y:1}}
-    else if((k==='ArrowLeft'||k==='a')&&dir.x!==1){dir={x:-1,y:0}}
-    else if((k==='ArrowRight'||k==='d')&&dir.x!==-1){dir={x:1,y:0}}
-    e.preventDefault();
-  };
-  const onTouchStart=e=>{touchStart=e.touches[0];};
-  const onTouchMove=e=>{
-    if(!touchStart)return;
-    const t=e.touches[0];const dx=t.clientX-touchStart.clientX,dy=t.clientY-touchStart.clientY;
-    if(Math.abs(dx)>15||Math.abs(dy)>15){
-      if(Math.abs(dx)>Math.abs(dy)){if(dx>0&&dir.x!==-1)dir={x:1,y:0};else if(dx<0&&dir.x!==1)dir={x:-1,y:0};}
-      else{if(dy>0&&dir.y!==-1)dir={x:0,y:1};else if(dy<0&&dir.y!==1)dir={x:0,y:-1};}
-      touchStart=null;
-    }
-    e.preventDefault();
-  };
-  window.addEventListener('keydown',onKey);
-  c.addEventListener('touchstart',onTouchStart,{passive:true});
-  c.addEventListener('touchmove',onTouchMove,{passive:false});
-  $('mgActions').innerHTML='';
-  mgAnim=requestAnimationFrame(loop);
-  mgCleanup=()=>{window.removeEventListener('keydown',onKey);c.removeEventListener('touchstart',onTouchStart);c.removeEventListener('touchmove',onTouchMove);};
-}
-
-function openStarGame(){
-  $('miniGame').classList.add('open');
-  $('mgTitle').textContent='⭐ Ловец звёзд';
-  $('mgSub').textContent='Нажимай на звёзды — успей за 15 секунд!';
-  const c=$('mgCanvas'),ctx=c.getContext('2d');
-  const W=c.width,H=c.height;
-  let stars=[],score=0,t=0;
-  function spawn(){stars.push({x:30+Math.random()*(W-60),y:30+Math.random()*(H-60),life:1.5,emoji:'⭐'});}
-  function draw(){
-    ctx.fillStyle='#0a0f2a';ctx.fillRect(0,0,W,H);
-    ctx.font='30px serif';ctx.textAlign='center';ctx.textBaseline='middle';
-    stars.forEach(s=>{ctx.globalAlpha=Math.min(1,s.life);ctx.fillText(s.emoji,s.x,s.y);});
-    ctx.globalAlpha=1;
-  }
-  function loop(){
-    stars.forEach(s=>s.life-=0.016);
-    stars=stars.filter(s=>s.life>0);
-    if(Math.random()<0.05)spawn();
-    draw();
-    if(t<15000){t+=16;mgAnim=requestAnimationFrame(loop);}
-    else{rewardMini('Ловец звёзд',score);closeMiniGame();}
-  }
-  const onHit=e=>{
-    const r=c.getBoundingClientRect();
-    const x=(e.clientX-r.left)*(W/r.width),y=(e.clientY-r.top)*(H/r.height);
-    for(let i=stars.length-1;i>=0;i--){
-      const s=stars[i];if(Math.hypot(s.x-x,s.y-y)<25){stars.splice(i,1);score+=5;ui();$('mgScore').textContent='⭐ '+score;}
-    }
-  };
-  c.addEventListener('pointerdown',onHit);
-  $('mgScore').textContent='⭐ 0';
-  $('mgActions').innerHTML='';
-  mgAnim=requestAnimationFrame(loop);
-  mgCleanup=()=>{c.removeEventListener('pointerdown',onHit);};
-}
-
-function openGuessGame(){
-  $('miniGame').classList.add('open');
-  $('mgTitle').textContent='🔢 Угадай число';
-  $('mgSub').textContent='Я загадала число от 1 до 50. Угадай с 5 попыток!';
-  const c=$('mgCanvas'),ctx=c.getContext('2d');
-  const secret=Math.floor(Math.random()*50)+1;
-  let tries=5;
-  function draw(){
-    ctx.fillStyle='#0a0f2a';ctx.fillRect(0,0,c.width,c.height);
-    ctx.fillStyle='#fff';ctx.font='18px sans-serif';ctx.textAlign='center';
-    ctx.fillText('Попыток: '+tries,160,40);
-    ctx.fillStyle='#ffe14d';ctx.font='16px sans-serif';
-    ctx.fillText('Введи число снизу ⬇',160,120);
-  }
-  draw();
-  $('mgScore').textContent='🔢 1–50';
-  $('mgActions').innerHTML=`<input id="guessIn" type="number" min="1" max="50" placeholder="число" style="width:100px;padding:9px;border-radius:10px;border:2px solid #5c6bc0;font-size:15px;font-weight:900;text-align:center;color:#1a237e"><button class="mgBtn" id="guessBtn">Угадать</button>`;
-  $('guessBtn').onclick=()=>{
-    const v=parseInt($('guessIn').value);
-    if(!v||v<1||v>50){toast('Введи от 1 до 50',1);return}
-    tries--;
-    ctx.fillStyle='#0a0f2a';ctx.fillRect(0,0,c.width,c.height);
-    ctx.font='18px sans-serif';ctx.textAlign='center';
-    if(v===secret){
-      ctx.fillStyle='#4ade80';ctx.fillText('🎉 Верно! Это '+secret,160,100);
-      ctx.fillText('Осталось попыток: '+tries,160,140);
-      rewardMini('Угадай число',50);
-      setTimeout(closeMiniGame,1500);
-    }else{
-      ctx.fillStyle='#fff';ctx.fillText(v<secret?'⬆️ Больше!':'⬇️ Меньше!',160,80);
-      ctx.fillText('Попыток: '+tries,160,120);
-      if(tries<=0){
-        ctx.fillStyle='#ef5350';ctx.fillText('😢 Число было: '+secret,160,160);
-        setTimeout(closeMiniGame,2000);
+    spikes.forEach(s=>{
+      if(player.x+player.w>s.x+2&&player.x<s.x+s.w-2&&player.y+player.h>s.y+2&&player.y<s.y+s.h){dead=true;lives--;}
+    });
+    if(player.y>H){dead=true;lives--;}
+    if(boss){
+      if(!bossTime)bossTime=Date.now();
+      boss.x-=boss.speed;
+      if(boss.x<portal.x-80)boss.x=portal.x-80;
+      if(boss.x<player.x+player.w&&boss.x+boss.w>player.x&&boss.y<player.y+player.h&&boss.y+boss.h>player.y){
+        player.x-=boss.speed*1.8;if(player.x<0)player.x=0;
       }
     }
+    // Касание двери
+    if(player.x+player.w>portal.x&&player.x<portal.x+portal.w&&player.y+player.h>portal.y&&player.y<portal.y+portal.h){
+      if(boss){
+        const elapsed=Date.now()-bossTime;
+        const maxTime=15000+(level-3)*2000;
+        if(elapsed>=maxTime){dead=true;lives--;return;}
+      }
+      win=true;
+    }
+    if(dead){
+      if(lives<=0){lives=3;level=1;}
+      setTimeout(()=>{dead=false;makeLevel(level);},800);
+    }
+    if(win){
+      rewardMini('Прыгун мир '+level,20+level*5);
+      if(level<TOTAL){
+        level++;win=false;
+        // Показываем переход
+        transit=45;
+        ctx.fillStyle='rgba(124,77,255,.9)';ctx.fillRect(0,0,W,H);
+        ctx.fillStyle='#fff';ctx.font='20px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.fillText('🌍 Переход в мир '+level+'...',W/2,H/2);
+        setTimeout(()=>{makeLevel(level);},700);
+      }else{
+        setTimeout(()=>{level=1;lives=3;closeMiniGame();},1200);
+      }
+    }
+  }
+
+  function draw(){
+    ctx.fillStyle='#0a0f2a';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='rgba(255,255,255,.3)';
+    for(let i=0;i<15;i++)ctx.fillRect((i*47)%W,(i*91)%H,2,2);
+    blocks.forEach(b=>{
+      ctx.fillStyle=b.ground?'#5c6bc0':'#42a5f5';
+      ctx.fillRect(b.x,b.y,b.w,b.h);
+      ctx.fillStyle='rgba(255,255,255,.2)';ctx.fillRect(b.x,b.y,b.w,3);
+    });
+    spikes.forEach(s=>{
+      ctx.fillStyle='#ef5350';ctx.beginPath();
+      ctx.moveTo(s.x,s.y+s.h);ctx.lineTo(s.x+s.w/2,s.y);ctx.lineTo(s.x+s.w,s.y+s.h);ctx.closePath();ctx.fill();
+    });
+    // Дверь-портал НАВЕРХУ
+    ctx.fillStyle='#7c4dff';ctx.fillRect(portal.x,portal.y,portal.w,portal.h);
+    ctx.fillStyle='#ffe14d';ctx.beginPath();ctx.arc(portal.x+portal.w/2,portal.y+portal.h/2,8,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#0a0f2a';ctx.font='14px serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('🚪',portal.x+portal.w/2,portal.y+portal.h/2);
+    // Босс
+    if(boss){
+      ctx.font='28px serif';ctx.fillText('👹',boss.x+boss.w/2,boss.y+boss.h/2);
+      ctx.fillStyle='rgba(239,83,80,.3)';ctx.fillRect(10,30,W-20,6);
+      if(bossTime){
+        const elapsed=Date.now()-bossTime;
+        const maxTime=15000+(level-3)*2000;
+        const left=Math.max(0,maxTime-elapsed);
+        ctx.fillStyle='#ef5350';ctx.fillRect(10,30,(W-20)*(left/maxTime),6);
+      }
+    }
+    // Игрок
+    ctx.fillStyle='#ffe14d';ctx.fillRect(player.x,player.y,player.w,player.h);
+    ctx.fillStyle='#1a237e';ctx.fillRect(player.x+3,player.y+5,3,3);ctx.fillRect(player.x+player.w-6,player.y+5,3,3);
+    // HUD
+    ctx.font='14px sans-serif';ctx.textAlign='left';ctx.textBaseline='top';
+    ctx.fillStyle='#fff';ctx.fillText('❤️'.repeat(lives),10,10);
+    ctx.textAlign='right';ctx.fillText('Мир '+level+'/'+TOTAL,W-10,10);
+  }
+
+  const onKey=e=>{
+    const k=e.key;
+    if(k==='ArrowLeft'||k==='a')player.vx=-2.6;
+    else if(k==='ArrowRight'||k==='d')player.vx=2.6;
+    else if((k==='ArrowUp'||k==='w'||k===' ')&&player.onGround)player.vy=-10.5;
+    e.preventDefault();
+  };
+  const onKeyUp=e=>{const k=e.key;if(k==='ArrowLeft'||k==='a'||k==='ArrowRight'||k==='d')player.vx=0;};
+  let touchStart=null;
+  const onTS=e=>{touchStart=e.touches[0];};
+  const onTM=e=>{
+    if(!touchStart)return;
+    const t=e.touches[0];const dx=t.clientX-touchStart.clientX,dy=t.clientY-touchStart.clientY;
+    if(Math.abs(dx)>15){player.vx=dx>0?2.6:-2.6;touchStart=t;}
+    if(dy<-15&&player.onGround)player.vy=-10.5;
+    e.preventDefault();
+  };
+  const onTE=()=>{player.vx=0;touchStart=null;};
+  window.addEventListener('keydown',onKey);
+  window.addEventListener('keyup',onKeyUp);
+  c.addEventListener('touchstart',onTS,{passive:true});
+  c.addEventListener('touchmove',onTM,{passive:false});
+  c.addEventListener('touchend',onTE);
+
+  $('mgTitle').textContent='🏃 Прыгун по блокам';
+  $('mgSub').textContent='Стрелки/свайп — идти, вверх — прыжок. Прыгай по платформам к двери 🚪 наверху!';
+  $('mgScore').textContent='';
+  $('mgActions').innerHTML='<button class="mgBtn" id="mgRestart">🔄 Заново</button>';
+  $('mgRestart').onclick=()=>{level=1;lives=3;makeLevel(1);};
+
+  makeLevel(1);
+  function loop(){step();draw();mgAnim=requestAnimationFrame(loop);}
+  mgAnim=requestAnimationFrame(loop);
+  mgCleanup=()=>{
+    window.removeEventListener('keydown',onKey);
+    window.removeEventListener('keyup',onKeyUp);
+    c.removeEventListener('touchstart',onTS);
+    c.removeEventListener('touchmove',onTM);
+    c.removeEventListener('touchend',onTE);
   };
 }
-
-$('z-tv').addEventListener('pointerdown',e=>{
-  e.preventDefault();
-  if(!started)return;
-  const pet=$('pet');
-  pet.style.left='50%';pet.style.bottom='38%';
-  setAnim('play');
-  $('miniGame').classList.add('open');
-  $('mgTitle').textContent='📺 Телевизор';
-  $('mgSub').textContent='Выбери игру:';
-  const c=$('mgCanvas'),ctx=c.getContext('2d');
-  ctx.fillStyle='#0a0f2a';ctx.fillRect(0,0,c.width,c.height);
-  ctx.font='32px serif';ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.fillStyle='#fff';ctx.fillText('📺',c.width/2,c.height/2);
-  $('mgScore').textContent='';
-  $('mgActions').innerHTML=`
-    <button class="mgBtn" id="pickWorm">🐛 Червячок</button>
-    <button class="mgBtn" id="pickStar">⭐ Звёзды</button>
-    <button class="mgBtn" id="pickGuess">🔢 Число</button>`;
-  $('pickWorm').onclick=()=>{closeMiniGame();setTimeout(openWormGame,50);};
-  $('pickStar').onclick=()=>{closeMiniGame();setTimeout(openStarGame,50);};
-  $('pickGuess').onclick=()=>{closeMiniGame();setTimeout(openGuessGame,50);};
-  $('mgClose').addEventListener('click',()=>{resetPet();},{once:true});
-});
-
-$('startBtn').onclick=()=>{
-$('start').style.display='none';
-$('game').classList.add('on');
-started=true;
-switchRoom(st.room||'bed');
-ui();
-autoTick=setInterval(()=>{if(!started)return;st.hunger=Math.max(0,st.hunger-.5);st.happy=Math.max(0,st.happy-.3);st.clean=Math.max(0,st.clean-.4);st.pee=Math.max(0,st.pee-.6);st.teeth=Math.max(0,st.teeth-.2);ui();},5000);
-startAutoSave();
-idlePet();
-saveGame();
-};
-$('restartBtn').onclick=()=>{
-if(!confirm('Начать сначала? Сохранение сбросится!'))return;
-clearSave();
-st.coins=50;st.hunger=st.happy=st.clean=st.pee=st.teeth=70;st.items={};st.pet='cat';st.pets={cat:true};st.room='bed';
-renderPet();ui();switchRoom('bed');toast('Начали заново!');saveGame();
-};
-$('saveBtn').onclick=()=>{
-if(saveGame())toast('💾 Сохранено!');
-else toast('Не удалось 😢',1);
-};
-$('shopBtn').onclick=()=>{renderShop();$('shop').classList.add('open')};
-$('closeShop').onclick=()=>{$('shop').classList.remove('open')};
-$('shop').onclick=e=>{if(e.target===$('shop'))$('shop').classList.remove('open')};
-document.querySelectorAll('.tabs2 button').forEach(b=>b.onclick=()=>{
-document.querySelectorAll('.tabs2 button').forEach(x=>x.classList.remove('on'));
-b.classList.add('on');st.tab=b.dataset.t;renderShop();
-});
-document.querySelectorAll('.rooms button').forEach(b=>b.onclick=()=>switchRoom(b.dataset.r));
-function bindZone(id,actId){const el=$(id);if(el)el.addEventListener('pointerdown',e=>{e.preventDefault();act(actId)},{passive:false});}
-bindZone('z-bed','sleep');bindZone('z-table','eat');bindZone('z-fridge','drink');
-bindZone('z-tub','wash');bindZone('z-sink','teeth');bindZone('z-toilet','toilet');
-bindZone('z-ssink','ssink');bindZone('z-swing','swing');bindZone('z-ball','ball');
-bindZone('z-hoop','hoop');bindZone('z-sand','sand');
-$('pet').addEventListener('pointerdown',e=>{
-if(st.busy||!started)return;
-st.happy=Math.min(100,st.happy+2);
-const x=e.clientX||(e.touches&&e.touches[0].clientX);
-const y=e.clientY||(e.touches&&e.touches[0].clientY);
-pop(x,y,'+2 😊','#ffd93d');
-safeBounceOnce();ui();
-});
-$('secBtn').onclick=()=>{
-const v=$('secIn').value.trim();
-if(v==='67'){st.coins=999999999;st.hunger=st.happy=st.clean=st.pee=st.teeth=100;PETS.forEach(p=>st.pets[p.id]=true);SHOP.forEach(i=>st.items[i.id]=99);ui();toast('🤫 Секретный код!');$('secIn').value='';saveGame();}
-else if(v){toast('Неверный код',1);$('secIn').value='';}
-};
-$('secIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('secBtn').click()});
-document.addEventListener('gesturestart',e=>e.preventDefault());
-loadGame();
-showSavedInfo();
-renderPet();
-switchRoom(st.room||'bed');
-ui();
-})();
-</script>
-</body>
-</html>
+      

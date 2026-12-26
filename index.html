@@ -621,22 +621,23 @@ function openGuessGame(){
     }
   };
 }
-/* --- ПЛАТФОРМЕР «ПРЫГУН» v4 --- */
+/* --- ПЛАТФОРМЕР «ПРЫГУН» v6 --- */
 function openPlatformer(){
   $('miniGame').classList.add('open');
   const c=$('mgCanvas'),ctx=c.getContext('2d');
   const W=c.width,H=c.height,TOTAL=10;
   let level=1,lives=3,player,blocks,spikes,portal,dead=false,win=false,transit=0;
+  let hearts=[]; // подбираемые сердца на платформах
 
   function makeLevel(n){
-    blocks=[];spikes=[];
+    blocks=[];spikes=[];hearts=[];
     const groundY=H-20;
     // Земля с дырками
-    const gapCount=Math.min(4,1+Math.floor(n/3));
+    const gapCount=Math.min(3,1+Math.floor(n/4));
     let x=0,ranges=[];
     for(let g=0;g<gapCount;g++){
-      const gx=60+g*(W-40)/gapCount+(Math.random()*30-15);
-      const gw=30+n*4;
+      const gx=70+g*(W-60)/gapCount+(Math.random()*24-12);
+      const gw=28+n*2.5;
       ranges.push([x,gx]);x=gx+gw;
     }
     ranges.push([x,W]);
@@ -644,26 +645,34 @@ function openPlatformer(){
 
     // Лестница платформ к двери наверху
     const steps=4+Math.floor(n/2);
+    let spikePlatIndex = (n>=2)? Math.floor(Math.random()*steps) : -1; // одна платформа с шипом
     for(let i=0;i<steps;i++){
-      const px=W-90-(i%2)*55-Math.random()*20;
-      const py=H-70-i*32-Math.random()*8;
-      // На некоторых платформах шипы — и они длиннее
-      const hasSpike=(n>=2 && Math.random()<0.45);
-      const pw=hasSpike?80:56;
+      const px=W-88-(i%2)*52-Math.random()*14;
+      const py=H-70-i*30-Math.random()*6;
+      const hasSpike = (i===spikePlatIndex);
+      const pw = hasSpike ? 88 : 58;
       blocks.push({x:px,y:py,w:pw,h:12,ground:false,spike:hasSpike});
       if(hasSpike){
-        // Шип на платформе (справа или слева)
+        // Шип на этой платформе
         const sx=px+8+Math.random()*(pw-28);
         spikes.push({x:sx,y:py-10,w:12,h:10,onBlock:true});
+      } else if(Math.random()<0.15 && n>=3){
+        // Сердце на платформе (редко)
+        hearts.push({x:px+pw/2,y:py-20,taken:false});
       }
     }
     // Доп. платформы
     for(let i=0;i<2;i++){
-      const px=30+Math.random()*(W-200);
-      const py=H-110-Math.random()*(H-160);
-      blocks.push({x:px,y:py,w:50,h:12,ground:false,spike:false});
+      blocks.push({x:24+Math.random()*(W-220),y:H-110-Math.random()*(H-170),w:54,h:12,ground:false});
     }
-    portal={x:W-42,y:20,w:30,h:52};
+    // Шипы на земле
+    const spikeCount=Math.min(5,1+Math.floor(n/2));
+    for(let i=0;i<spikeCount;i++){
+      spikes.push({x:60+Math.random()*(W-140),y:groundY-10,w:12,h:10});
+    }
+    // Дверь-портал наверху
+    portal={x:W-44,y:16,w:32,h:54};
+    // Игрок
     player={x:20,y:groundY-24,w:16,h:24,vx:0,vy:0,onGround:false};
     dead=false;win=false;transit=0;
   }
@@ -683,29 +692,61 @@ function openPlatformer(){
         }
       }
     });
-    // Шипы (в том числе на платформах)
     spikes.forEach(s=>{
       if(player.x+player.w>s.x+2&&player.x<s.x+s.w-2&&player.y+player.h>s.y+2&&player.y<s.y+s.h){dead=true;lives--;}
     });
     if(player.y>H){dead=true;lives--;}
+    // Подбор сердца
+    hearts.forEach(h=>{
+      if(!h.taken && Math.abs(player.x+player.w/2 - h.x)<16 && Math.abs(player.y+player.h/2 - h.y)<18){
+        h.taken=true;
+        const pct = 30;
+        // Восстанавливаем жизнь на процент от шкалы
+        const addLives = pct/100;
+        // Увеличиваем жизни (округление вверх при накоплении)
+        lives = Math.min(3, lives + (pct>=50?1:0));
+        toast(`❤️ +${pct}% сердечка!`);
+        ui();
+      }
+    });
+    // Дошёл до двери
     if(player.x+player.w>portal.x&&player.x<portal.x+portal.w&&player.y+player.h>portal.y&&player.y<portal.y+portal.h){
       win=true;
     }
     if(dead){
       if(lives<=0){lives=3;level=1;}
-      setTimeout(()=>{dead=false;makeLevel(level);},800);
+      // При потере жизни — появляемся на платформе
+      setTimeout(()=>{
+        dead=false;
+        // Находим безопасную платформу для возрождения
+        const groundBlocks=blocks.filter(b=>b.ground);
+        if(groundBlocks.length){
+          const safe=groundBlocks[Math.floor(Math.random()*groundBlocks.length)];
+          player.x=safe.x+safe.w/2;
+          player.y=safe.y-player.h-2;
+          player.vy=0;
+          // Показываем процент
+          toast(`❤️ Возрождение +${50}% на платформе`);
+        }
+        makeLevel(level);
+      },800);
     }
     if(win){
       rewardMini('Прыгун мир '+level,20+level*5);
       if(level<TOTAL){
         level++;win=false;
-        transit=45;
-        ctx.fillStyle='rgba(124,77,255,.9)';ctx.fillRect(0,0,W,H);
-        ctx.fillStyle='#fff';ctx.font='20px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-        ctx.fillText('🌍 Переход в мир '+level+'...',W/2,H/2);
-        setTimeout(()=>{makeLevel(level);},700);
+        transit=50;
+        ctx.fillStyle='rgba(124,77,255,.95)';ctx.fillRect(0,0,W,H);
+        ctx.fillStyle='#fff';ctx.font='bold 22px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.fillText('🌍 Мир '+level,W/2,H/2-12);
+        ctx.font='16px sans-serif';
+        ctx.fillText('Приготовься...',W/2,H/2+16);
+        setTimeout(()=>{makeLevel(level);},800);
       }else{
-        setTimeout(()=>{level=1;lives=3;closeMiniGame();},1200);
+        ctx.fillStyle='rgba(74,222,128,.95)';ctx.fillRect(0,0,W,H);
+        ctx.fillStyle='#fff';ctx.font='bold 22px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.fillText('🎉 ПОБЕДА! Все 10 миров!',W/2,H/2);
+        setTimeout(()=>{level=1;lives=3;closeMiniGame();},1800);
       }
     }
   }
@@ -719,7 +760,6 @@ function openPlatformer(){
       ctx.fillRect(b.x,b.y,b.w,b.h);
       ctx.fillStyle='rgba(255,255,255,.2)';ctx.fillRect(b.x,b.y,b.w,3);
       if(b.spike){
-        // Красная окантовка платформы с шипом
         ctx.strokeStyle='#ef5350';ctx.lineWidth=2;ctx.strokeRect(b.x,b.y,b.w,b.h);
       }
     });
@@ -727,17 +767,23 @@ function openPlatformer(){
       ctx.fillStyle='#ef5350';ctx.beginPath();
       ctx.moveTo(s.x,s.y+s.h);ctx.lineTo(s.x+s.w/2,s.y);ctx.lineTo(s.x+s.w,s.y+s.h);ctx.closePath();ctx.fill();
     });
+    // Сердца на платформах
+    hearts.forEach(h=>{
+      if(h.taken)return;
+      ctx.font='16px serif';ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText('❤️',h.x,h.y);
+    });
     // Дверь-портал наверху
     ctx.fillStyle='#7c4dff';ctx.fillRect(portal.x,portal.y,portal.w,portal.h);
-    ctx.fillStyle='#ffe14d';ctx.beginPath();ctx.arc(portal.x+portal.w/2,portal.y+portal.h/2,8,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle='#0a0f2a';ctx.font='14px serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillStyle='#ffe14d';ctx.beginPath();ctx.arc(portal.x+portal.w/2,portal.y+portal.h/2,9,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#0a0f2a';ctx.font='16px serif';ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.fillText('🚪',portal.x+portal.w/2,portal.y+portal.h/2);
     // Игрок
     ctx.fillStyle='#ffe14d';ctx.fillRect(player.x,player.y,player.w,player.h);
     ctx.fillStyle='#1a237e';ctx.fillRect(player.x+3,player.y+5,3,3);ctx.fillRect(player.x+player.w-6,player.y+5,3,3);
     // HUD
     ctx.font='14px sans-serif';ctx.textAlign='left';ctx.textBaseline='top';
-    ctx.fillStyle='#fff';ctx.fillText('❤️'.repeat(lives),10,10);
+    ctx.fillStyle='#fff';ctx.fillText('❤️'.repeat(Math.max(0,Math.floor(lives))),10,10);
     ctx.textAlign='right';ctx.fillText('Мир '+level+'/'+TOTAL,W-10,10);
   }
 
@@ -766,7 +812,7 @@ function openPlatformer(){
   c.addEventListener('touchend',onTE);
 
   $('mgTitle').textContent='🏃 Прыгун по блокам';
-  $('mgSub').textContent='Стрелки/свайп — идти, вверх — прыжок. Прыгай по платформам к двери 🚪 наверху!';
+  $('mgSub').textContent='Стрелки/свайп — идти, вверх — прыжок. Шипы на земле И платформах! Собирай ❤️ на платформах!';
   $('mgScore').textContent='';
   $('mgActions').innerHTML='<button class="mgBtn" id="mgRestart">🔄 Заново</button>';
   $('mgRestart').onclick=()=>{level=1;lives=3;makeLevel(1);};

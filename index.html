@@ -621,16 +621,17 @@ function openGuessGame(){
     }
   };
 }
-/* --- ПЛАТФОРМЕР «ПРЫГУН» v2 --- */
+/* --- ПЛАТФОРМЕР «ПРЫГУН» v4 --- */
 function openPlatformer(){
   $('miniGame').classList.add('open');
   const c=$('mgCanvas'),ctx=c.getContext('2d');
   const W=c.width,H=c.height,TOTAL=10;
-  let level=1,lives=3,player,boss,blocks,spikes,portal,bossTime=null,dead=false,win=false;
+  let level=1,lives=3,player,blocks,spikes,portal,dead=false,win=false,transit=0;
 
   function makeLevel(n){
     blocks=[];spikes=[];
     const groundY=H-20;
+    // Земля с дырками
     const gapCount=Math.min(4,1+Math.floor(n/3));
     let x=0,ranges=[];
     for(let g=0;g<gapCount;g++){
@@ -640,25 +641,35 @@ function openPlatformer(){
     }
     ranges.push([x,W]);
     ranges.forEach(([a,b])=>{if(b>a)blocks.push({x:a,y:groundY,w:b-a,h:20,ground:true});});
-    const platCount=3+Math.floor(n/2);
-    for(let i=0;i<platCount;i++){
-      blocks.push({x:40+Math.random()*(W-140),y:H-70-Math.random()*(H-140),w:50+Math.random()*30,h:12,ground:false});
+
+    // Лестница платформ к двери наверху
+    const steps=4+Math.floor(n/2);
+    for(let i=0;i<steps;i++){
+      const px=W-90-(i%2)*55-Math.random()*20;
+      const py=H-70-i*32-Math.random()*8;
+      // На некоторых платформах шипы — и они длиннее
+      const hasSpike=(n>=2 && Math.random()<0.45);
+      const pw=hasSpike?80:56;
+      blocks.push({x:px,y:py,w:pw,h:12,ground:false,spike:hasSpike});
+      if(hasSpike){
+        // Шип на платформе (справа или слева)
+        const sx=px+8+Math.random()*(pw-28);
+        spikes.push({x:sx,y:py-10,w:12,h:10,onBlock:true});
+      }
     }
-    const spikeCount=Math.min(6,1+Math.floor(n/1.5));
-    for(let i=0;i<spikeCount;i++){
-      spikes.push({x:60+Math.random()*(W-120),y:groundY-8,w:12,h:12});
+    // Доп. платформы
+    for(let i=0;i<2;i++){
+      const px=30+Math.random()*(W-200);
+      const py=H-110-Math.random()*(H-160);
+      blocks.push({x:px,y:py,w:50,h:12,ground:false,spike:false});
     }
-    portal={x:W-42,y:groundY-52,w:30,h:52};
+    portal={x:W-42,y:20,w:30,h:52};
     player={x:20,y:groundY-24,w:16,h:24,vx:0,vy:0,onGround:false};
-    boss=null;
-    if(n>=3){
-      boss={x:W-80,y:groundY-30,w:24,h:30,speed:0.6+(n-3)*0.15};
-      bossTime=null;
-    }
-    dead=false;win=false;
+    dead=false;win=false;transit=0;
   }
 
   function step(){
+    if(transit>0){transit--;return;}
     if(dead||win)return;
     player.vy+=0.55;if(player.vy>10)player.vy=10;
     player.y+=player.vy;player.x+=player.vx;
@@ -672,24 +683,12 @@ function openPlatformer(){
         }
       }
     });
+    // Шипы (в том числе на платформах)
     spikes.forEach(s=>{
       if(player.x+player.w>s.x+2&&player.x<s.x+s.w-2&&player.y+player.h>s.y+2&&player.y<s.y+s.h){dead=true;lives--;}
     });
     if(player.y>H){dead=true;lives--;}
-    if(boss){
-      if(!bossTime)bossTime=Date.now();
-      boss.x-=boss.speed;
-      if(boss.x<portal.x-40)boss.x=portal.x-40;
-      if(boss.x<player.x+player.w&&boss.x+boss.w>player.x&&boss.y<player.y+player.h&&boss.y+boss.h>player.y){
-        player.x-=boss.speed*1.5;if(player.x<0)player.x=0;
-      }
-    }
-    if(player.x+player.w>portal.x&&player.y+player.h>portal.y&&player.y<portal.y+portal.h){
-      if(boss){
-        const elapsed=Date.now()-bossTime;
-        const maxTime=15000+(level-3)*2000;
-        if(elapsed>=maxTime){dead=true;lives--;return;}
-      }
+    if(player.x+player.w>portal.x&&player.x<portal.x+portal.w&&player.y+player.h>portal.y&&player.y<portal.y+portal.h){
       win=true;
     }
     if(dead){
@@ -697,9 +696,17 @@ function openPlatformer(){
       setTimeout(()=>{dead=false;makeLevel(level);},800);
     }
     if(win){
-      rewardMini('Прыгун ур.'+level,20+level*5);
-      if(level<TOTAL){level++;win=false;setTimeout(()=>makeLevel(level),700);}
-      else{setTimeout(()=>{level=1;lives=3;closeMiniGame();},1200);}
+      rewardMini('Прыгун мир '+level,20+level*5);
+      if(level<TOTAL){
+        level++;win=false;
+        transit=45;
+        ctx.fillStyle='rgba(124,77,255,.9)';ctx.fillRect(0,0,W,H);
+        ctx.fillStyle='#fff';ctx.font='20px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+        ctx.fillText('🌍 Переход в мир '+level+'...',W/2,H/2);
+        setTimeout(()=>{makeLevel(level);},700);
+      }else{
+        setTimeout(()=>{level=1;lives=3;closeMiniGame();},1200);
+      }
     }
   }
 
@@ -711,27 +718,20 @@ function openPlatformer(){
       ctx.fillStyle=b.ground?'#5c6bc0':'#42a5f5';
       ctx.fillRect(b.x,b.y,b.w,b.h);
       ctx.fillStyle='rgba(255,255,255,.2)';ctx.fillRect(b.x,b.y,b.w,3);
+      if(b.spike){
+        // Красная окантовка платформы с шипом
+        ctx.strokeStyle='#ef5350';ctx.lineWidth=2;ctx.strokeRect(b.x,b.y,b.w,b.h);
+      }
     });
     spikes.forEach(s=>{
       ctx.fillStyle='#ef5350';ctx.beginPath();
       ctx.moveTo(s.x,s.y+s.h);ctx.lineTo(s.x+s.w/2,s.y);ctx.lineTo(s.x+s.w,s.y+s.h);ctx.closePath();ctx.fill();
     });
-    // ДВЕРЬ-ПОРТАЛ
+    // Дверь-портал наверху
     ctx.fillStyle='#7c4dff';ctx.fillRect(portal.x,portal.y,portal.w,portal.h);
     ctx.fillStyle='#ffe14d';ctx.beginPath();ctx.arc(portal.x+portal.w/2,portal.y+portal.h/2,8,0,Math.PI*2);ctx.fill();
     ctx.fillStyle='#0a0f2a';ctx.font='14px serif';ctx.textAlign='center';ctx.textBaseline='middle';
     ctx.fillText('🚪',portal.x+portal.w/2,portal.y+portal.h/2);
-    // Босс
-    if(boss){
-      ctx.font='28px serif';ctx.fillText('👹',boss.x+boss.w/2,boss.y+boss.h/2);
-      ctx.fillStyle='rgba(239,83,80,.3)';ctx.fillRect(10,30,W-20,6);
-      if(bossTime){
-        const elapsed=Date.now()-bossTime;
-        const maxTime=15000+(level-3)*2000;
-        const left=Math.max(0,maxTime-elapsed);
-        ctx.fillStyle='#ef5350';ctx.fillRect(10,30,(W-20)*(left/maxTime),6);
-      }
-    }
     // Игрок
     ctx.fillStyle='#ffe14d';ctx.fillRect(player.x,player.y,player.w,player.h);
     ctx.fillStyle='#1a237e';ctx.fillRect(player.x+3,player.y+5,3,3);ctx.fillRect(player.x+player.w-6,player.y+5,3,3);
@@ -743,9 +743,9 @@ function openPlatformer(){
 
   const onKey=e=>{
     const k=e.key;
-    if(k==='ArrowLeft'||k==='a')player.vx=-2.5;
-    else if(k==='ArrowRight'||k==='d')player.vx=2.5;
-    else if((k==='ArrowUp'||k==='w'||k===' ')&&player.onGround)player.vy=-10;
+    if(k==='ArrowLeft'||k==='a')player.vx=-2.6;
+    else if(k==='ArrowRight'||k==='d')player.vx=2.6;
+    else if((k==='ArrowUp'||k==='w'||k===' ')&&player.onGround)player.vy=-10.5;
     e.preventDefault();
   };
   const onKeyUp=e=>{const k=e.key;if(k==='ArrowLeft'||k==='a'||k==='ArrowRight'||k==='d')player.vx=0;};
@@ -754,8 +754,8 @@ function openPlatformer(){
   const onTM=e=>{
     if(!touchStart)return;
     const t=e.touches[0];const dx=t.clientX-touchStart.clientX,dy=t.clientY-touchStart.clientY;
-    if(Math.abs(dx)>15){player.vx=dx>0?2.5:-2.5;touchStart=t;}
-    if(dy<-15&&player.onGround)player.vy=-10;
+    if(Math.abs(dx)>15){player.vx=dx>0?2.6:-2.6;touchStart=t;}
+    if(dy<-15&&player.onGround)player.vy=-10.5;
     e.preventDefault();
   };
   const onTE=()=>{player.vx=0;touchStart=null;};
@@ -766,7 +766,7 @@ function openPlatformer(){
   c.addEventListener('touchend',onTE);
 
   $('mgTitle').textContent='🏃 Прыгун по блокам';
-  $('mgSub').textContent='Стрелки/свайп — идти, вверх — прыжок. Дойди до двери 🚪 → следующий мир!';
+  $('mgSub').textContent='Стрелки/свайп — идти, вверх — прыжок. Прыгай по платформам к двери 🚪 наверху!';
   $('mgScore').textContent='';
   $('mgActions').innerHTML='<button class="mgBtn" id="mgRestart">🔄 Заново</button>';
   $('mgRestart').onclick=()=>{level=1;lives=3;makeLevel(1);};

@@ -1353,3 +1353,68 @@ ui();
 </script>
 </body>
 </html>
+/* === АЛИСА — ФИКС === */
+let aliceOn=true,aliceChatOpen=false;
+function solveMath(t){
+  let s=t.replace(/[хХxX]/g,'*').replace(/[:÷]/g,'/').replace(/,/g,'.');
+  const m=s.match(/(-?\d+(?:\.\d+)?)\s*([+\-*/])\s*(-?\d+(?:\.\d+)?)/);
+  if(!m)return null;
+  const a=+m[1],op=m[2],b=+m[3];let r;
+  if(op==='+')r=a+b;else if(op==='-')r=a-b;else if(op==='*')r=a*b;
+  else{if(b===0)return null;r=a/b;}
+  return Math.round(r*100)/100;
+}
+function aliceReply(text){
+  const l=text.toLowerCase();
+  const m=solveMath(l);
+  if(m!==null)return ['Будет '+m+'!','Ответ: '+m,'Это '+m+' 😊'][Math.floor(Math.random()*3)];
+  const A=[
+    [/привет|здрав|хай/i,['Привет! 😊','Здравствуй! 🐱']],
+    [/как дела|как ты/i,['Всё отлично! 🎵','Хорошо! 💙']],
+    [/игра/i,['Давай! 🎮','На улицу — там рыбалка! 🎣']],
+    [/еда|покорм/i,['Покорми на кухне 🍽️']],
+    [/одежд|шкаф/i,['Открой шкаф в спальне 👕']],
+    [/малыш|ребен/i,['Кнопка «Размножение» в шкафу 👶']],
+    [/код|секрет/i,['🔑 Код 67!']],
+    [/матем|реш/i,['Напиши пример: 80:8 🧮']]
+  ];
+  for(const[re,arr]of A)if(re.test(l))return arr[Math.floor(Math.random()*arr.length)];
+  return ['Интересно! 🤔','Понятно! 😊','Расскажи ещё! 🗣️'];
+}
+function addLog(who,text){
+  const log=$('aliceLog');const m=document.createElement('div');
+  m.className='msg '+who;m.textContent=(who==='you'?'Ты: ':'Алиса: ')+text;
+  log.appendChild(m);log.scrollTop=log.scrollHeight;
+}
+function showAliceBubble(t){
+  const b=$('aliceBubble');b.textContent=t;b.classList.add('show');
+  clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('show'),4000);
+}
+function openAliceChat(){
+  if(!aliceOn){toast('Алиса выключена',1);return;}
+  aliceChatOpen=true;$('aliceChat').classList.add('open');$('aliceLog').innerHTML='';
+  addLog('alice','Привет! Я Алиса 🗣️ Напиши пример или спроси!');
+  $('aliceInput').focus();
+}
+function closeAliceChat(){aliceChatOpen=false;$('aliceChat').classList.remove('open');}
+function sendToAlice(){
+  const inp=$('aliceInput');const t=inp.value.trim();if(!t)return;
+  addLog('you',t);inp.value='';
+  if(/пока|выкл|бай/i.test(t)){
+    addLog('alice','Пока! 👋');showAliceBubble('Пока! 👋');
+    setTimeout(()=>{aliceOn=false;$('alice').classList.add('off');closeAliceChat();saveGame();},1000);
+    return;
+  }
+  setTimeout(()=>{const a=aliceReply(t);addLog('alice',a);showAliceBubble(a);},300);
+}
+$('aliceSend').onclick=sendToAlice;
+$('aliceInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendToAlice()});
+$('aliceClose').onclick=closeAliceChat;
+document.querySelectorAll('#aliceChat .quick button').forEach(b=>{
+  b.onclick=()=>{$('aliceInput').value=b.dataset.q;sendToAlice();};
+});
+$('alice').addEventListener('pointerdown',e=>{
+  e.preventDefault();e.stopPropagation();if(!started)return;
+  if(!aliceOn){aliceOn=true;$('alice').classList.remove('off');showAliceBubble('Я снова тут 🗣️');saveGame();return;}
+  if(aliceChatOpen)closeAliceChat();else openAliceChat();
+});
